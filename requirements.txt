@@ -1,14 +1,14 @@
-# Versions pinned after first successful install (see NOTES.md)
-llama-index-core
-llama-index-vector-stores-chroma
-llama-index-embeddings-huggingface
-chromadb
-sentence-transformers
-google-genai
-requests
-pyyaml
-python-dotenv
-pandas
-numpy
-matplotlib
-pytest
+# Pinned to the versions verified on macOS 14.5 / Python 3.11 (2026-11-11)
+llama-index-core==0.14.25
+llama-index-vector-stores-chroma==0.6.0
+llama-index-embeddings-huggingface==0.8.0
+chromadb==1.5.9
+sentence-transformers==6.2.0
+google-genai==3.1.0
+requests==2.34.2
+PyYAML==6.0.3
+python-dotenv==1.2.4
+pandas==3.1.1
+numpy==2.4.6
+matplotlib==3.11.2
+pytest==9.2.0
