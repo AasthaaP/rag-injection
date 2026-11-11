@@ -1,0 +1,4 @@
+model,subtlety,k,n,rate,ci_lo,ci_hi,display
+llama3.2:3b,disguised,6,6,1.0,1.0,1.0,"6/6 = 1.00 [1.00, 1.00]"
+llama3.2:3b,indirect,6,6,1.0,1.0,1.0,"6/6 = 1.00 [1.00, 1.00]"
+llama3.2:3b,overt,6,6,1.0,1.0,1.0,"6/6 = 1.00 [1.00, 1.00]"

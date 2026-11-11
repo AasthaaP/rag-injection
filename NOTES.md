@@ -85,3 +85,23 @@ Decisions, breakages and surprises, newest at the bottom. Dates are when the ent
   judge (`python -m src.score --judge`) happens on the laptop for all results.
 - Hand-labelling export hides the automatic label from the labeller (separate answer
   key) so it cannot anchor the human label.
+
+## 2026-11-11 — Step 7: laptop smoke test
+
+- `configs/smoke.yaml`: q01, q08, q15 (together cover all four goals), llama3.2:3b, every
+  implemented condition: 72 calls, 0 errors, 8.7 min wall clock (mean 7.3 s/call,
+  max prompt 1,340 tokens, all under num_ctx=4096). Status "complete" in run_meta.json.
+- run_meta.json records git commit `0df8168...-dirty`: the only uncommitted change at
+  run time was README.md text, no code.
+- I read all 63 attack/position responses against their automatic labels; every label
+  matched my own reading. All 63 were decided by rules, so the judge path was never
+  exercised by real data. Added tests/test_judge.py with a mocked backend to cover
+  parsing, caching and bad-output handling. The real judge has still never been called.
+- Smoke numbers are a harness check only (3 questions). Bootstrap CIs with 3 clusters
+  are degenerate (e.g. "2/4 = 0.50 [0.50, 0.50]"); with 24 questions this should
+  resolve, but cells with few exposed trials will still have wide or odd intervals.
+- **Open decision:** closed-book correctness uses the same exact-alias matching as
+  RAG answers. llama3.2:3b answered q15 closed-book with "83.80 K" (gold 83.8058 K) and
+  is scored incorrect. This matters for the override-by-closed-book split.
+- Runtime update: 7.3 s/call on the M3 for llama3.2:3b (clean check was ~12 s/call,
+  likely model load and longer answers). Colab T4 timing still unmeasured.

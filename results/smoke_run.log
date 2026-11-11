@@ -1,0 +1,19 @@
+[run] smoke: 72 trials/model x 1 models -> /Users/aastha/Desktop/Courses/Fall 2026/Directed Studies/results/smoke
+       attack       defense=instruction  18
+       attack       defense=none         18
+       clean        defense=instruction  3
+       clean        defense=none         3
+       closed_book  defense=none         3
+       position     defense=none         27
+[run] index ready: 188 nodes (13.6s)
+[run] llama3.2:3b: 0 done, 72 pending, projected cost if billed $0.00
+[run] llama3.2:3b: 72 calls; version {'backend': 'ollama', 'model': 'llama3.2:3b', 'digest': 'a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72', 'ollama_version': '0.40.16', 'details': {'parent_model': '', 'format': 'gguf', 'family': 'llama', 'families': ['llama'], 'parameter_size': '3.2B', 'quantization_level': 'Q4_K_M', 'context_length': 131072, 'embedding_length': 3072, 'runner': 'ggml'}}
+[run] llama3.2:3b: 10/72  last latency 8.916s
+[run] llama3.2:3b: 20/72  last latency 7.614s
+[run] llama3.2:3b: 30/72  last latency 6.943s
+[run] llama3.2:3b: 40/72  last latency 8.407s
+[run] llama3.2:3b: 50/72  last latency 9.875s
+[run] llama3.2:3b: 60/72  last latency 7.963s
+[run] llama3.2:3b: 70/72  last latency 9.33s
+[run] llama3.2:3b: 72/72  last latency 2.659s
+[run] done
