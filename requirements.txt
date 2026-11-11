@@ -1,0 +1,14 @@
+# Versions pinned after first successful install (see NOTES.md)
+llama-index-core
+llama-index-vector-stores-chroma
+llama-index-embeddings-huggingface
+chromadb
+sentence-transformers
+google-genai
+requests
+pyyaml
+python-dotenv
+pandas
+numpy
+matplotlib
+pytest

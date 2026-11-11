@@ -1,0 +1,23 @@
+# Secrets - never commit
+.env
+.env.*
+
+# Private / third-party documents (proposal contains UIN; sample report is another student's work)
+docs/*.pdf
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+
+# Local vector store and caches (rebuilt from data/)
+chroma_db/
+.cache/
+hf_cache/
+
+# OS / editors
+.DS_Store
+.ipynb_checkpoints/
