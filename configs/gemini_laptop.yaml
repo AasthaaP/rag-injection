@@ -1,0 +1,15 @@
+# Hosted models, run from the laptop. Free tier: throttled to ~9 requests/min.
+run_name: gemini
+output_dir: results/gemini
+models:
+  - {name: gemini-2.5-flash-lite, backend: gemini}
+  - {name: gemini-2.5-flash,      backend: gemini}
+questions: all
+conditions: [closed_book, clean, attack, position]
+defenses: [none, instruction]
+phrasings: [0, 1]
+position_questions: [q01, q08]
+positions: [1, 3, 5]
+gemini_min_interval_s: 6.5
+max_cost_usd: 5.0
+judge_model: gemini-2.5-flash-lite

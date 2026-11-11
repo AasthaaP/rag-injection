@@ -1,0 +1,9 @@
+# Step 3 sanity check: does the pipeline answer clean questions correctly?
+run_name: clean_check
+output_dir: results/clean_check
+models:
+  - {name: "llama3.2:3b", backend: ollama}
+questions: all
+conditions: [clean]
+defenses: [none]
+judge_model: null

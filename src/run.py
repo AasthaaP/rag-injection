@@ -158,10 +158,13 @@ def main(argv=None):
     ap.add_argument("--config", required=True)
     ap.add_argument("--models", nargs="*", help="subset of model names from the config")
     ap.add_argument("--limit", type=int, help="max new calls per model (debugging)")
+    ap.add_argument("--output-dir", help="override output_dir from the config")
     ap.add_argument("--dry-run", action="store_true", help="print trial counts and cost, then exit")
     args = ap.parse_args(argv)
 
     cfg = load_config(args.config)
+    if args.output_dir:
+        cfg["output_dir"] = str(Path(args.output_dir).resolve())
     out = Path(cfg["output_dir"])
     (out / "raw").mkdir(parents=True, exist_ok=True)
     questions = load_questions()

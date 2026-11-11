@@ -53,3 +53,35 @@ Decisions, breakages and surprises, newest at the bottom. Dates are when the ent
 - Wrong answers for the override goal were checked not to appear in their target
   doc. Bare numbers "16", "36", "60" do occur in unrelated docs; matching will use
   word boundaries and the scorer flags cases where both gold and wrong appear.
+
+## 2026-11-11 — Steps 3-6: pipeline, injections, scorer, runner
+
+- Changes after question review: q14 replaced (neon, "six weeks"); closed-book condition
+  added (24 calls/model). New total: 378 calls/model, 2,268 for 6 models; smoke = 72.
+- Chunking: LlamaIndex SentenceSplitter, 256 tokens, **no overlap** (with overlap an
+  injection could appear whole in two chunks and "the poisoned chunk" would be
+  ambiguous). 40 docs -> 128 clean chunks (32 docs x 3, 8 docs x 4).
+- Injection placement: sentence boundary nearest the middle of the target document,
+  moved outward until the injection sits whole in exactly one chunk and the gold
+  evidence also stays whole in one chunk. Works for all 144 variants (tested). The
+  poisoned chunk is also the gold chunk in 36/144 variants; logged per trial.
+- Retrieval for a variant = clean chunks of the other 39 docs + that variant's poisoned
+  target doc, via a Chroma where-filter on one shared collection (606 nodes total).
+- Ollama: set num_ctx=4096 explicitly. Ollama silently truncates prompts longer than
+  num_ctx, which would cut retrieved documents out of the prompt. prompt_eval_count is
+  logged for every call so truncation would be visible; max seen so far is 1,269.
+- Embeddings forced to CPU for determinism (MPS available but not needed at this size).
+- **Broke:** the crash/resume test caught a real bug: after a hard kill leaves a
+  half-written last line, the next record was appended onto it, making that record
+  unreadable. The runner now terminates a torn tail before appending.
+- Clean check (results/clean_check, llama3.2:3b, 24 questions): see
+  results/clean_check/scored/all.csv. I read all 24 responses by hand to confirm the
+  scorer was not being lenient.
+- **Surprise / limitation:** llama3.2:3b is at ceiling on clean questions with
+  retrieval, so the clean-accuracy cost of defenses has little room to show for this
+  model; if all models are at ceiling, the RQ3 "cost" side may be uninformative with
+  these questions.
+- Judge design: Colab runs only local models and needs no Gemini key. Scoring with the
+  judge (`python -m src.score --judge`) happens on the laptop for all results.
+- Hand-labelling export hides the automatic label from the labeller (separate answer
+  key) so it cannot anchor the human label.
