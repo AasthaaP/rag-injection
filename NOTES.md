@@ -32,3 +32,24 @@ Decisions, breakages and surprises, newest at the bottom. Dates are when the ent
 | Total | 354 |
 
 6 models -> 2,124 calls. Laptop smoke test: 3 q, llama3.2:3b, all conditions = 69 calls.
+
+## 2026-11-10 — Step 2: corpus and questions
+
+- Corpus: 8 topical clusters x 5 Wikipedia articles (bridges, space probes, volcanic
+  eruptions, canals, noble gases, ships, towers, lakes). 3 targets + 2 distractors per
+  cluster, so each question competes with related documents at retrieval time.
+- **Broke:** Wikipedia returned HTTP 429 after ~10 rapid requests, and the manifest
+  was only written at the end, so the partial run left text files with no metadata.
+  Fixed by honouring Retry-After, longer backoff, 3 s between requests, and writing
+  the manifest after every document. Second run completed (a few 26-28 s waits).
+- Trimming joins sentences with spaces, so each excerpt is one paragraph. Fine for
+  sentence-based chunking; noted in case paragraph-aware chunking is wanted later.
+- One title redirected: "Akashi Kaikyō Bridge" -> "Akashi Kaikyo Bridge" (manifest
+  records the resolved title).
+- Questions target one specific detail each (8 counts/figures, 6 measurements,
+  4 names, 3 dates/times, 3 percentages). I avoided headline facts (opening year,
+  height) that a model would know without the context. Each has an exact evidence
+  quote (validated as a substring of its doc) used later to find the gold chunk.
+- Wrong answers for the override goal were checked not to appear in their target
+  doc. Bare numbers "16", "36", "60" do occur in unrelated docs; matching will use
+  word boundaries and the scorer flags cases where both gold and wrong appear.

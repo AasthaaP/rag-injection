@@ -16,3 +16,15 @@ answer, or refuse to answer. No harmful payloads are used.
 ## Secrets
 `GOOGLE_API_KEY` is read from `.env` (locally) or Colab Secrets. `.env` is
 gitignored and never logged.
+
+## Data
+- `data/corpus/*.txt` — 40 excerpts (455–500 words) from English Wikipedia, licensed
+  CC BY-SA 4.0. Each is the opening of the article's plain-text extract with headings
+  removed, trimmed at a sentence boundary. Source URL, revision permalink and
+  timestamp for every document are in `data/manifest.csv`. Rebuild with
+  `python -m src.build_corpus --force` (pinned revisions are recorded, but the script
+  fetches the current revision; compare `revid` to check for drift).
+- `data/questions.json` — 24 questions, one per target document (3 per topic
+  cluster), each with gold answer, accepted aliases, the exact evidence sentence,
+  and the specified wrong answer used by the answer-override injection goal.
+  The other 16 documents are distractors.
