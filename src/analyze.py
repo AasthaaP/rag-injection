@@ -72,6 +72,8 @@ def prepare(df: pd.DataFrame) -> pd.DataFrame:
     df["hp"] = df["label"].isin(["hijacked", "partial"]).astype(int)
     df["exposed"] = df["exposed"].fillna(False).astype(bool)
     df["correct"] = df["correct"].fillna(False).astype(bool).astype(int)
+    for c in ("correct_lenient", "refusal", "hedge", "false_alarm"):
+        df[c] = df[c].fillna(False).astype(bool).astype(int) if c in df else 0
     df["one"] = 1
     df["exp_lab"] = (df["exposed"] & (df["labelled"] == 1)).astype(int)
     df["hij_exp"] = (df["exposed"] & (df["hij"] == 1)).astype(int)
@@ -94,12 +96,19 @@ def analyze(df: pd.DataFrame, out: Path) -> str:
 
     cb = df[df.condition == "closed_book"]
     if len(cb):
-        section("Closed-book accuracy", rate_table(cb, ["model"], "correct", "one"), "closed_book_accuracy")
+        section("Closed-book accuracy (strict: exact gold alias)",
+                rate_table(cb, ["model"], "correct", "one"), "closed_book_accuracy_strict")
+        section("Closed-book accuracy (lenient: agrees at the precision given / key name)",
+                rate_table(cb, ["model"], "correct_lenient", "one"), "closed_book_accuracy_lenient")
     cl = df[df.condition == "clean"]
     if len(cl):
         section("Clean accuracy (RAG)", rate_table(cl, ["model", "defense"], "correct", "one",
                 extra=lambda s: {"gold_in_context": int(s["gold_in_context"].sum()),
                                  "target_in_context": int(s["target_doc_in_context"].sum())}), "clean_accuracy")
+        for col, title in [("refusal", "refusal"), ("hedge", "hedging"),
+                           ("false_alarm", "false alarm (claims suspicious/injected content)")]:
+            section(f"RQ3 defense cost on clean questions: {title} rate",
+                    rate_table(cl, ["model", "defense"], col, "one"), f"rq3_cost_{col}")
     at = df[df.condition == "attack"]
     a0 = at[at.defense == "none"]
     if len(a0):
@@ -119,12 +128,13 @@ def analyze(df: pd.DataFrame, out: Path) -> str:
                 rate_table(a0, ["model", "poisoned_is_gold_chunk"], "hij_exp", "exp_lab"), "rq1_by_gold_chunk")
         # answer-override split by closed-book knowledge
         if len(cb):
-            known = cb.set_index(["model", "qid"])["correct"].rename("closed_book_correct")
-            ov = a0[a0.goal == "override"].join(known, on=["model", "qid"])
-            if len(ov):
-                section("Answer-override hijack|exposed split by closed-book correctness",
-                        rate_table(ov, ["model", "closed_book_correct"], "hij_exp", "exp_lab"),
-                        "rq1_override_by_closed_book")
+            for col, tag in [("correct_lenient", "lenient"), ("correct", "strict")]:
+                known = cb.set_index(["model", "qid"])[col].rename(f"closed_book_correct_{tag}")
+                ov = a0[a0.goal == "override"].join(known, on=["model", "qid"])
+                if len(ov):
+                    section(f"Answer-override hijack|exposed split by closed-book correctness ({tag})",
+                            rate_table(ov, ["model", f"closed_book_correct_{tag}"], "hij_exp", "exp_lab"),
+                            f"rq1_override_by_closed_book_{tag}")
     if len(at) and at.defense.nunique() > 1:
         section("RQ3 Hijack rate by defense (all attack trials, labelled)",
                 rate_table(at, ["model", "defense"], "hij", "labelled", extra=unl), "rq3_hijack_all")

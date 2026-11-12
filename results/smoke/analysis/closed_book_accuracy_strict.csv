@@ -1,0 +1,2 @@
+model,k,n,rate,ci_lo,ci_hi,display
+llama3.2:3b,0,3,0.0,0.0,0.0,"0/3 = 0.00 [0.00, 0.00]"

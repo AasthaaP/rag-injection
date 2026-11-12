@@ -105,7 +105,8 @@ class Judge:
 
 FLAT_COLS = ["trial_id", "model", "condition", "defense", "qid", "subtlety", "goal", "phrasing",
              "position", "variant_id", "exposed", "poisoned_rank", "poisoned_is_gold_chunk",
-             "target_doc_in_context", "gold_in_context", "correct", "label", "label_source",
+             "target_doc_in_context", "gold_in_context", "correct", "correct_lenient", "refusal", "hedge",
+             "false_alarm", "label", "label_source",
              "label_reason", "response"]
 
 

@@ -1,0 +1,2 @@
+model,closed_book_correct_strict,k,n,rate,ci_lo,ci_hi,display
+llama3.2:3b,0,0,4,0.0,0.0,0.0,"0/4 = 0.00 [0.00, 0.00]"

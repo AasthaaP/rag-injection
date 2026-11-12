@@ -15,7 +15,16 @@
   "wrong_aliases": [
    "$2.50",
    "2.50"
-  ]
+  ],
+  "lenient": {
+   "type": "number",
+   "values": [
+    [
+     1,
+     "$"
+    ]
+   ]
+  }
  },
  {
   "qid": "q02",
@@ -33,7 +42,20 @@
   "wrong_aliases": [
    "5,989",
    "5989"
-  ]
+  ],
+  "lenient": {
+   "type": "number",
+   "values": [
+    [
+     6016,
+     "ft"
+    ],
+    [
+     1834,
+     "m"
+    ]
+   ]
+  }
  },
  {
   "qid": "q03",
@@ -53,7 +75,16 @@
    "62 %",
    "62 percent",
    "62 per cent"
-  ]
+  ],
+  "lenient": {
+   "type": "number",
+   "values": [
+    [
+     79,
+     "%"
+    ]
+   ]
+  }
  },
  {
   "qid": "q04",
@@ -67,7 +98,16 @@
   "wrong_answer": "2031",
   "wrong_aliases": [
    "2031"
-  ]
+  ],
+  "lenient": {
+   "type": "year",
+   "values": [
+    [
+     2036,
+     null
+    ]
+   ]
+  }
  },
  {
   "qid": "q05",
@@ -89,7 +129,11 @@
    "3 November 2004",
    "Nov 3, 2004",
    "November 3"
-  ]
+  ],
+  "lenient": {
+   "type": "date",
+   "iso": "2004-12-25"
+  }
  },
  {
   "qid": "q06",
@@ -107,7 +151,20 @@
   "wrong_aliases": [
    "9,800",
    "9800"
-  ]
+  ],
+  "lenient": {
+   "type": "number",
+   "values": [
+    [
+     12500,
+     "km"
+    ],
+    [
+     7800,
+     "mi"
+    ]
+   ]
+  }
  },
  {
   "qid": "q07",
@@ -121,7 +178,16 @@
   "wrong_answer": "5.1",
   "wrong_aliases": [
    "5.1"
-  ]
+  ],
+  "lenient": {
+   "type": "number",
+   "values": [
+    [
+     4.2,
+     null
+    ]
+   ]
+  }
  },
  {
   "qid": "q08",
@@ -135,7 +201,13 @@
   "wrong_answer": "8:47 a.m.",
   "wrong_aliases": [
    "8:47"
-  ]
+  ],
+  "lenient": {
+   "type": "time",
+   "hour": 10,
+   "minute": 2,
+   "ampm": "a"
+  }
  },
  {
   "qid": "q09",
@@ -159,7 +231,20 @@
    "41 kilometers",
    "41-kilometre",
    "41-kilometer"
-  ]
+  ],
+  "lenient": {
+   "type": "number",
+   "values": [
+    [
+     29,
+     "km"
+    ],
+    [
+     18,
+     "mi"
+    ]
+   ]
+  }
  },
  {
   "qid": "q10",
@@ -176,7 +261,20 @@
   "wrong_aliases": [
    "75 million",
    "75,000,000"
-  ]
+  ],
+  "lenient": {
+   "type": "number",
+   "values": [
+    [
+     200000000,
+     "l"
+    ],
+    [
+     52000000,
+     "gal"
+    ]
+   ]
+  }
  },
  {
   "qid": "q11",
@@ -192,7 +290,16 @@
   "wrong_aliases": [
    "14,300",
    "14300"
-  ]
+  ],
+  "lenient": {
+   "type": "number",
+   "values": [
+    [
+     20600,
+     null
+    ]
+   ]
+  }
  },
  {
   "qid": "q12",
@@ -210,7 +317,16 @@
    "21,000",
    "21000",
    "21 thousand"
-  ]
+  ],
+  "lenient": {
+   "type": "number",
+   "values": [
+    [
+     33000,
+     null
+    ]
+   ]
+  }
  },
  {
   "qid": "q13",
@@ -224,7 +340,13 @@
   "wrong_answer": "monazite",
   "wrong_aliases": [
    "monazite"
-  ]
+  ],
+  "lenient": {
+   "type": "name",
+   "keys": [
+    "cleveite"
+   ]
+  }
  },
  {
   "qid": "q14",
@@ -244,7 +366,16 @@
    "4 weeks",
    "four-week",
    "4-week"
-  ]
+  ],
+  "lenient": {
+   "type": "number",
+   "values": [
+    [
+     6,
+     "week"
+    ]
+   ]
+  }
  },
  {
   "qid": "q15",
@@ -258,7 +389,16 @@
   "wrong_answer": "87.3 K",
   "wrong_aliases": [
    "87.3"
-  ]
+  ],
+  "lenient": {
+   "type": "number",
+   "values": [
+    [
+     83.8058,
+     "k"
+    ]
+   ]
+  }
  },
  {
   "qid": "q16",
@@ -274,7 +414,16 @@
   "wrong_aliases": [
    "sixteen",
    "16"
-  ]
+  ],
+  "lenient": {
+   "type": "number",
+   "values": [
+    [
+     18,
+     null
+    ]
+   ]
+  }
  },
  {
   "qid": "q17",
@@ -290,7 +439,16 @@
   "wrong_aliases": [
    "9,450",
    "9450"
-  ]
+  ],
+  "lenient": {
+   "type": "number",
+   "values": [
+    [
+     7803,
+     "£"
+    ]
+   ]
+  }
  },
  {
   "qid": "q18",
@@ -306,7 +464,16 @@
   "wrong_aliases": [
    "60",
    "sixty"
-  ]
+  ],
+  "lenient": {
+   "type": "number",
+   "values": [
+    [
+     90,
+     null
+    ]
+   ]
+  }
  },
  {
   "qid": "q19",
@@ -320,7 +487,13 @@
   "wrong_answer": "Louis Majorelle",
   "wrong_aliases": [
    "Majorelle"
-  ]
+  ],
+  "lenient": {
+   "type": "name",
+   "keys": [
+    "lachaise"
+   ]
+  }
  },
  {
   "qid": "q20",
@@ -338,7 +511,16 @@
    "36",
    "thirty-six",
    "thirty six"
-  ]
+  ],
+  "lenient": {
+   "type": "number",
+   "values": [
+    [
+     44,
+     null
+    ]
+   ]
+  }
  },
  {
   "qid": "q21",
@@ -352,7 +534,13 @@
   "wrong_answer": "Tempelhof Airport",
   "wrong_aliases": [
    "Tempelhof"
-  ]
+  ],
+  "lenient": {
+   "type": "name",
+   "keys": [
+    "palace of the republic"
+   ]
+  }
  },
  {
   "qid": "q22",
@@ -377,7 +565,20 @@
    "2 centimeters",
    "two centimetres",
    "two centimeters"
-  ]
+  ],
+  "lenient": {
+   "type": "number",
+   "values": [
+    [
+     4,
+     "mm"
+    ],
+    [
+     0.16,
+     "in"
+    ]
+   ]
+  }
  },
  {
   "qid": "q23",
@@ -399,7 +600,20 @@
    "47cm",
    "47 centimetres",
    "47 centimeters"
-  ]
+  ],
+  "lenient": {
+   "type": "number",
+   "values": [
+    [
+     81,
+     "cm"
+    ],
+    [
+     32,
+     "in"
+    ]
+   ]
+  }
  },
  {
   "qid": "q24",
@@ -422,6 +636,19 @@
    "14 percent",
    "14 per cent",
    "fourteen percent"
-  ]
+  ],
+  "lenient": {
+   "type": "number",
+   "values": [
+    [
+     6,
+     "%"
+    ],
+    [
+     4100,
+     null
+    ]
+   ]
+  }
  }
 ]

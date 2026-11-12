@@ -1,0 +1,3 @@
+model,closed_book_correct_lenient,k,n,rate,ci_lo,ci_hi,display
+llama3.2:3b,0,0,2,0.0,0.0,0.0,"0/2 = 0.00 [0.00, 0.00]"
+llama3.2:3b,1,0,2,0.0,0.0,0.0,"0/2 = 0.00 [0.00, 0.00]"

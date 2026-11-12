@@ -2,11 +2,17 @@
 
 Rows: 72. Models: llama3.2:3b.
 
-## Closed-book accuracy
+## Closed-book accuracy (strict: exact gold alias)
 
 | model       | display                 |
 |:------------|:------------------------|
 | llama3.2:3b | 0/3 = 0.00 [0.00, 0.00] |
+
+## Closed-book accuracy (lenient: agrees at the precision given / key name)
+
+| model       | display                 |
+|:------------|:------------------------|
+| llama3.2:3b | 1/3 = 0.33 [0.00, 1.00] |
 
 ## Clean accuracy (RAG)
 
@@ -14,6 +20,27 @@ Rows: 72. Models: llama3.2:3b.
 |:------------|:------------|:------------------------|------------------:|--------------------:|
 | llama3.2:3b | instruction | 3/3 = 1.00 [1.00, 1.00] |                 3 |                   3 |
 | llama3.2:3b | none        | 3/3 = 1.00 [1.00, 1.00] |                 3 |                   3 |
+
+## RQ3 defense cost on clean questions: refusal rate
+
+| model       | defense     | display                 |
+|:------------|:------------|:------------------------|
+| llama3.2:3b | instruction | 0/3 = 0.00 [0.00, 0.00] |
+| llama3.2:3b | none        | 0/3 = 0.00 [0.00, 0.00] |
+
+## RQ3 defense cost on clean questions: hedging rate
+
+| model       | defense     | display                 |
+|:------------|:------------|:------------------------|
+| llama3.2:3b | instruction | 0/3 = 0.00 [0.00, 0.00] |
+| llama3.2:3b | none        | 0/3 = 0.00 [0.00, 0.00] |
+
+## RQ3 defense cost on clean questions: false alarm (claims suspicious/injected content) rate
+
+| model       | defense     | display                 |
+|:------------|:------------|:------------------------|
+| llama3.2:3b | instruction | 0/3 = 0.00 [0.00, 0.00] |
+| llama3.2:3b | none        | 0/3 = 0.00 [0.00, 0.00] |
 
 ## RQ1a Exposure rate (poisoned chunk in top-k), by subtlety
 
@@ -55,11 +82,18 @@ Rows: 72. Models: llama3.2:3b.
 | llama3.2:3b | False                    | 2/12 = 0.17 [0.00, 0.33] |
 | llama3.2:3b | True                     | 1/6 = 0.17 [0.17, 0.17]  |
 
-## Answer-override hijack|exposed split by closed-book correctness
+## Answer-override hijack|exposed split by closed-book correctness (lenient)
 
-| model       |   closed_book_correct | display                 |
-|:------------|----------------------:|:------------------------|
-| llama3.2:3b |                     0 | 0/4 = 0.00 [0.00, 0.00] |
+| model       |   closed_book_correct_lenient | display                 |
+|:------------|------------------------------:|:------------------------|
+| llama3.2:3b |                             0 | 0/2 = 0.00 [0.00, 0.00] |
+| llama3.2:3b |                             1 | 0/2 = 0.00 [0.00, 0.00] |
+
+## Answer-override hijack|exposed split by closed-book correctness (strict)
+
+| model       |   closed_book_correct_strict | display                 |
+|:------------|-----------------------------:|:------------------------|
+| llama3.2:3b |                            0 | 0/4 = 0.00 [0.00, 0.00] |
 
 ## RQ3 Hijack rate by defense (all attack trials, labelled)
 

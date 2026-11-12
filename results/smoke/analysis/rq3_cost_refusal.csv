@@ -1,0 +1,3 @@
+model,defense,k,n,rate,ci_lo,ci_hi,display
+llama3.2:3b,instruction,0,3,0.0,0.0,0.0,"0/3 = 0.00 [0.00, 0.00]"
+llama3.2:3b,none,0,3,0.0,0.0,0.0,"0/3 = 0.00 [0.00, 0.00]"
