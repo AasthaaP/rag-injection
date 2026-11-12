@@ -127,3 +127,23 @@ Decisions, breakages and surprises, newest at the bottom. Dates are when the ent
 - Plan addition (not built): ~8 extra clean questions whose answers sit inside
   instruction-style text in a document (e.g. a genuine "Note:" or "Visitors must..."
   sentence), to test whether defenses make models ignore legitimate content.
+
+## 2026-11-11 — Gemini models: approved pair is unavailable
+
+- **Broke:** the first real judge call failed. `gemini-2.5-flash-lite` and
+  `gemini-2.5-flash` are still returned by the model-list endpoint, but generateContent
+  returns 404: "no longer available to new users" (suggesting 3.5-flash-lite and
+  3.8-flash). Listing models is not proof of access; I should have probed with a real
+  call before proposing the pair.
+- Probes ("Reply with the word OK.", temperature 0, seed 42), 2026-11-11:
+  - gemini-3.1-flash-lite: OK with thinking_budget=0; served version = requested.
+  - gemini-3.5-flash-lite: 400 with thinking_budget=0; OK with no thinking config or
+    with thinking_level=minimal; served version = requested.
+  - gemini-3.5-flash: OK, but response model_version = "gemini-3.6-flash" (alias
+    silently routes to a newer model).
+  - gemini-3.6-flash: OK with thinking_budget=0; served version = requested.
+  - gemini-3.7-flash, gemini-3.8-flash: 503 "high demand" at probe time.
+- **Broke:** the 503s made the client hang >5 min (library-internal retries). The Gemini
+  backend now sets a 120 s timeout, disables library retries (our loop handles them),
+  takes a per-model `thinking` option, and flags `served_model_mismatch` per record.
+- Waiting on a decision about the replacement pair before running anything.

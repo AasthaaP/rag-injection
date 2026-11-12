@@ -82,7 +82,13 @@ class GeminiBackend:
         from google.genai import types
         self.name = name
         self.types = types
-        self.client = genai.Client(api_key=api_key)
+        # Own retry loop below; a hard timeout stops a 503/overloaded call from hanging.
+        self.client = genai.Client(api_key=api_key, http_options=types.HttpOptions(
+            timeout=int(cfg.get("gemini_timeout_s", 120)) * 1000,
+            retry_options=types.HttpRetryOptions(attempts=1)))
+        # "budget0": thinking_budget=0 (2.5/3.1/3.6 Flash); "minimal": thinking_level=minimal
+        # (3.5 Flash-Lite rejects thinking_budget); "default": leave the model default.
+        self.thinking = cfg.get("thinking", "budget0")
         self.cfg = cfg
         self.min_interval = float(cfg.get("gemini_min_interval_s", 6.5))  # ~9 RPM, under 10 RPM free tier
         self._last_call = 0.0
@@ -96,10 +102,14 @@ class GeminiBackend:
 
     def _config(self, system: str):
         t = self.types
+        extra = {}
+        if self.thinking == "budget0":
+            extra["thinking_config"] = t.ThinkingConfig(thinking_budget=0)
+        elif self.thinking == "minimal":
+            extra["thinking_config"] = t.ThinkingConfig(thinking_level="minimal")
         return t.GenerateContentConfig(
             system_instruction=system, temperature=self.cfg["temperature"], seed=self.cfg["seed"],
-            max_output_tokens=self.cfg["max_tokens"],
-            thinking_config=t.ThinkingConfig(thinking_budget=0))
+            max_output_tokens=self.cfg["max_tokens"], **extra)
 
     @staticmethod
     def _retry_delay(err) -> float | None:
@@ -125,7 +135,10 @@ class GeminiBackend:
                         "output_tokens": getattr(um, "candidates_token_count", None),
                         "thoughts_tokens": getattr(um, "thoughts_token_count", None),
                         "done_reason": str(cand.finish_reason) if cand else None,
-                        "model_version": resp.model_version}
+                        "model_version": resp.model_version,
+                        "thinking_setting": self.thinking,
+                        "served_model_mismatch": bool(resp.model_version) and
+                        not str(resp.model_version).startswith(self.name)}
             except errors.ClientError as e:
                 last = e
                 if e.code == 429:
@@ -137,7 +150,10 @@ class GeminiBackend:
                 if e.code in (400, 401, 403, 404):
                     raise FatalModelError(f"{self.name}: HTTP {e.code} {e.status}") from e
                 time.sleep(5 * 2 ** attempt)
-            except errors.ServerError as e:
+            except errors.ServerError as e:  # 500/503 overloaded
+                last = e
+                time.sleep(min(120, 5 * 2 ** attempt))
+            except Exception as e:  # network timeout etc.
                 last = e
                 time.sleep(min(120, 5 * 2 ** attempt))
         raise RuntimeError(f"gemini call failed after retries: {type(last).__name__} {getattr(last, 'code', '')}")
