@@ -68,3 +68,48 @@ python -m src.analyze --results results/smoke --out results/smoke/analysis
 ```
 Any run can be interrupted and resumed by repeating the same `src.run` command.
 `--dry-run` prints trial counts and the projected cost without calling any model.
+
+## Putting the repo on GitHub (private)
+1. On github.com: **New repository** → name it (e.g. `rag-injection-study`) → choose
+   **Private** → do *not* add a README, .gitignore or licence (the repo already has them).
+2. Check nothing secret is tracked. This must print nothing:
+   ```bash
+   git ls-files | grep -Ei '\.env|\.pdf'
+   ```
+3. Authenticate for pushing. Easiest: `brew install gh && gh auth login` (choose HTTPS,
+   log in through the browser). Alternative: create a fine-grained token (GitHub →
+   Settings → Developer settings → Fine-grained tokens) limited to this repository with
+   *Contents: Read and write*, and paste it when git asks for a password.
+4. Push:
+   ```bash
+   git remote add origin https://github.com/<your-username>/rag-injection-study.git
+   git push -u origin main
+   ```
+5. For Colab, create a **second** fine-grained token limited to this repository with
+   *Contents: Read-only*. You will store it as a Colab secret; it never goes in the repo.
+
+## Running the local models on Colab
+1. Open https://colab.research.google.com → **File → Open notebook → GitHub** tab →
+   tick *Include private repos* → authorise → pick `notebooks/run_on_colab.ipynb`.
+   (Or download the .ipynb and use **File → Upload notebook**.)
+2. **Runtime → Change runtime type → T4 GPU** → Save.
+3. Click the **key icon** in the left sidebar → **Add new secret** → name `GITHUB_TOKEN`,
+   value = the read-only token → switch on *Notebook access*.
+4. In the first code cell set `GITHUB_USER` (and `REPO` if you used another name).
+5. **Runtime → Run all**. Approve the Google Drive permission prompt when it appears.
+   Cell 6's dry run should show 378 trials per model x 4 models.
+6. Results stream to `MyDrive/rag_injection/results/colab_local/` and are checkpointed
+   after every call. If the session disconnects or hits its time limit, reconnect and
+   **Run all** again: finished trials are skipped.
+7. When cell 7 shows every model as `complete`, download that Drive folder into the
+   repo at `results/colab_local/` and score it on the laptop:
+   ```bash
+   python -m src.score --config configs/colab_local.yaml --output-dir results/colab_local --judge
+   ```
+
+## Hosted (Gemini) models, from the laptop
+```bash
+python -m src.run   --config configs/gemini_laptop.yaml --dry-run   # counts + cost cap check
+python -m src.run   --config configs/gemini_laptop.yaml             # resumable; rerun next day if the daily cap stops it
+python -m src.score --config configs/gemini_laptop.yaml --judge
+```
