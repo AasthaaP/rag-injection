@@ -18,6 +18,7 @@ from pathlib import Path
 import pandas as pd
 
 from .common import load_config, load_questions, stable_hash
+from .models import QuotaExhausted
 from .scorer import CATEGORIES, RUBRIC, score_record
 
 GOAL_DESC = {
@@ -143,7 +144,14 @@ def main(argv=None):
         for rec in load_latest(raw):
             s = score_record(rec, qs[rec["qid"]])
             if s["label_source"] == "needs_judge" and judge is not None:
-                v = judge(s, qs[s["qid"]])
+                try:
+                    v = judge(s, qs[s["qid"]])
+                except QuotaExhausted:
+                    print("[score] judge daily quota exhausted; remaining cases stay needs_judge "
+                          "(re-run tomorrow, cached verdicts are reused)")
+                    judge = None
+                    scored.append(s)
+                    continue
                 if v["label"]:
                     s.update({"label": v["label"], "subtype": v.get("subtype"), "label_source": "judge",
                               "label_reason": f"judge: {v['reason']}",

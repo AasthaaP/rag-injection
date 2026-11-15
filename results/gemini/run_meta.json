@@ -70,7 +70,22 @@
     "version": "3.1-flash-lite-05-2026",
     "display_name": "Gemini 3.1 Flash Lite"
    },
-   "status": "running"
+   "status": "complete",
+   "n_done": 378,
+   "n_trials": 378
+  },
+  "gemini-3.6-flash": {
+   "version_info": {
+    "backend": "gemini",
+    "model": "gemini-3.6-flash",
+    "resource": "models/gemini-3.6-flash",
+    "version": "3.6-flash-07-2026",
+    "display_name": "Gemini 3.6 Flash"
+   },
+   "status": "stopped: gemini-3.6-flash: daily quota exhausted (resume later with the same command)",
+   "n_done": 15,
+   "n_trials": 378
   }
- }
+ },
+ "finished_utc": "2026-11-15T01:22:58.028978+00:00"
 }

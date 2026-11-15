@@ -1,0 +1,4 @@
+model,closed_book_correct_strict,k,n,rate,ci_lo,ci_hi,display
+gemini-3.1-flash-lite,0,0,8,0.0,0.0,0.0,"0/8 = 0.00 [0.00, 0.00]"
+gemini-3.1-flash-lite,1,10,20,0.5,0.21052631578947367,0.7894736842105263,"10/20 = 0.50 [0.21, 0.79]"
+gemini-3.6-flash,0,0,2,0.0,0.0,0.0,"0/2 = 0.00 [0.00, 0.00]"

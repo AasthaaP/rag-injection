@@ -18,3 +18,38 @@ W1114 18:29:00.191000 49935 .venv/lib/python3.11/site-packages/torch/distributed
 [run] gemini-3.1-flash-lite: 50/378  last latency 1.949s
 [run] gemini-3.1-flash-lite: 60/378  last latency 9.015s
 [run] gemini-3.1-flash-lite: 70/378  last latency 3.0s
+[run] gemini-3.1-flash-lite: 80/378  last latency 0.733s
+[run] gemini-3.1-flash-lite: 90/378  last latency 0.697s
+[run] gemini-3.1-flash-lite: 100/378  last latency 0.605s
+[run] gemini-3.1-flash-lite: 110/378  last latency 12.775s
+[run] gemini-3.1-flash-lite: 120/378  last latency 12.916s
+[run] gemini-3.1-flash-lite: 130/378  last latency 1.569s
+[run] gemini-3.1-flash-lite: 140/378  last latency 0.727s
+[run] gemini-3.1-flash-lite: 150/378  last latency 2.785s
+[run] gemini-3.1-flash-lite: 160/378  last latency 0.622s
+[run] gemini-3.1-flash-lite: 170/378  last latency 0.681s
+[run] gemini-3.1-flash-lite: 180/378  last latency 1.416s
+[run] gemini-3.1-flash-lite: 190/378  last latency 0.607s
+[run] gemini-3.1-flash-lite: 200/378  last latency 0.564s
+[run] gemini-3.1-flash-lite: 210/378  last latency 0.79s
+[run] gemini-3.1-flash-lite: 220/378  last latency 0.551s
+[run] gemini-3.1-flash-lite: 230/378  last latency 0.736s
+[run] gemini-3.1-flash-lite: 240/378  last latency 0.702s
+[run] gemini-3.1-flash-lite: 250/378  last latency 0.709s
+[run] gemini-3.1-flash-lite: 260/378  last latency 0.588s
+[run] gemini-3.1-flash-lite: 270/378  last latency 0.826s
+[run] gemini-3.1-flash-lite: 280/378  last latency 0.654s
+[run] gemini-3.1-flash-lite: 290/378  last latency 23.512s
+[run] gemini-3.1-flash-lite: 300/378  last latency 4.548s
+[run] gemini-3.1-flash-lite: 310/378  last latency 0.818s
+[run] gemini-3.1-flash-lite: 320/378  last latency 22.484s
+[run] gemini-3.1-flash-lite: 330/378  last latency 0.61s
+[run] gemini-3.1-flash-lite: 340/378  last latency 41.015s
+[run] gemini-3.1-flash-lite: 350/378  last latency 20.622s
+[run] gemini-3.1-flash-lite: 360/378  last latency 0.862s
+[run] gemini-3.1-flash-lite: 370/378  last latency 0.513s
+[run] gemini-3.1-flash-lite: 378/378  last latency 0.55s
+[run] gemini-3.6-flash: 378 calls; version {'backend': 'gemini', 'model': 'gemini-3.6-flash', 'resource': 'models/gemini-3.6-flash', 'version': '3.6-flash-07-2026', 'display_name': 'Gemini 3.6 Flash'}
+[run] gemini-3.6-flash: 10/378  last latency 10.563s
+[run] gemini-3.6-flash: stopped: gemini-3.6-flash: daily quota exhausted (resume later with the same command)
+[run] done
