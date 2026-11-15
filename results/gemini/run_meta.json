@@ -82,7 +82,7 @@
     "version": "3.6-flash-07-2026",
     "display_name": "Gemini 3.6 Flash"
    },
-   "status": "stopped: gemini-3.6-flash: daily quota exhausted (resume later with the same command)",
+   "status": "stopped: gemini-3.6-flash: daily quota exhausted (resume later with the same command) | 2026-11-14: excluded from analysis; records moved to results/gemini_flash_daily (see NOTES)",
    "n_done": 15,
    "n_trials": 378
   }

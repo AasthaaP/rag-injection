@@ -4,7 +4,7 @@ output_dir: results/gemini
 models:
   # 2.5 Flash/Flash-Lite return 404 for this key (see NOTES 2026-11-11); replaced 2026-11-14.
   - {name: gemini-3.1-flash-lite, backend: gemini, options: {thinking: budget0}}
-  - {name: gemini-3.6-flash,      backend: gemini, options: {thinking: budget0}}
+  # gemini-3.6-flash moved to configs/gemini_flash_daily.yaml (free tier: 20 requests/day)
 questions: all
 conditions: [closed_book, clean, attack, position]
 defenses: [none, instruction]

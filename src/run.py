@@ -220,8 +220,9 @@ def main(argv=None):
         repair_torn_tail(path)
         done = load_done(path)
         todo =[p for p in prepared if p[0]["trial_id"] not in done]
-        if args.limit is not None:
-            todo = todo[: args.limit]
+        limit = args.limit if args.limit is not None else cfg.get("max_new_calls_per_run")
+        if limit is not None:
+            todo = todo[: int(limit)]
         if not todo:
             print(f"[run] {name}: nothing to do")
             continue

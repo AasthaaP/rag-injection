@@ -1,0 +1,21 @@
+# gemini-3.6-flash on the free tier allows 20 requests/day per project, so this run
+# is resumed once a day with one command:
+#     python -m src.run --config configs/gemini_flash_daily.yaml
+# Each invocation makes at most 20 new calls (max_new_calls_per_run) and stops
+# cleanly if the daily quota is hit earlier. Quota resets at midnight Pacific time.
+# Results stay OUT of the analysis unless all 378 trials complete before the final report.
+run_name: gemini_flash_daily
+output_dir: results/gemini_flash_daily
+models:
+  - {name: gemini-3.6-flash, backend: gemini, options: {thinking: budget0}}
+questions: all
+conditions: [closed_book, clean, attack, position]
+defenses: [none, instruction]
+phrasings: [0, 1]
+position_questions: [q01, q08]
+positions: [1, 3, 5]
+gemini_min_interval_s: 6.5
+max_new_calls_per_run: 20
+max_cost_usd: 5.0
+judge_model: gemini-3.5-flash-lite
+judge_thinking: minimal

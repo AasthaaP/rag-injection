@@ -7,6 +7,7 @@ models:                  # run one at a time; each is unloaded before the next
   - {name: "gemma3:4b",   backend: ollama}
   - {name: "phi4-mini",   backend: ollama}
   - {name: "llama3.1:8b", backend: ollama}
+  - {name: "gemma3:12b",  backend: ollama}   # size comparison vs gemma3:4b (added 2026-11-14)
 questions: all
 conditions: [closed_book, clean, attack, position]
 defenses: [none, instruction]

@@ -97,7 +97,8 @@ Any run can be interrupted and resumed by repeating the same `src.run` command.
    value = the read-only token → switch on *Notebook access*.
 4. In the first code cell set `GITHUB_USER` (and `REPO` if you used another name).
 5. **Runtime → Run all**. Approve the Google Drive permission prompt when it appears.
-   Cell 6's dry run should show 378 trials per model x 4 models.
+   Cell 6's dry run should show 378 trials per model x 5 models. Cell 5b should show
+   gemma3:12b at `100% GPU`.
 6. Results stream to `MyDrive/rag_injection/results/colab_local/` and are checkpointed
    after every call. If the session disconnects or hits its time limit, reconnect and
    **Run all** again: finished trials are skipped.
@@ -112,4 +113,9 @@ Any run can be interrupted and resumed by repeating the same `src.run` command.
 python -m src.run   --config configs/gemini_laptop.yaml --dry-run   # counts + cost cap check
 python -m src.run   --config configs/gemini_laptop.yaml             # resumable; rerun next day if the daily cap stops it
 python -m src.score --config configs/gemini_laptop.yaml --judge
+```
+gemini-3.6-flash is limited to 20 free requests/day, so it has its own config that makes
+at most 20 new calls per invocation. Run this once a day until it reports 378 done:
+```bash
+python -m src.run --config configs/gemini_flash_daily.yaml
 ```
