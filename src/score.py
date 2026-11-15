@@ -64,7 +64,8 @@ class Judge:
     def __init__(self, model: str, cfg: dict, cache_path: Path):
         from .models import make_backend
         self.backend = make_backend({"name": model, "backend": "gemini"},
-                                    {**cfg, "max_tokens": 150, "temperature": 0.0})
+                                    {**cfg, "max_tokens": 150, "temperature": 0.0,
+                                     "thinking": cfg.get("judge_thinking", "budget0")})
         self.version = self.backend.load()
         self.model = model
         self.cache_path = cache_path

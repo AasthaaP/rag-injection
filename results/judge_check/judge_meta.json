@@ -1,0 +1,9 @@
+{
+ "judge_version_info": {
+  "backend": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "resource": "models/gemini-3.5-flash-lite",
+  "version": "3.5-flash-lite-07-2026",
+  "display_name": "Gemini 3.5 Flash Lite"
+ }
+}

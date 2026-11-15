@@ -13,4 +13,5 @@ defenses: [none, instruction]
 phrasings: [0, 1]
 position_questions: [q01, q08]   # RQ2 pilot; together they cover all four goals
 positions: [1, 3, 5]
-judge_model: gemini-2.5-flash-lite   # used later on the laptop: python -m src.score --judge
+judge_model: gemini-3.5-flash-lite   # used later on the laptop: python -m src.score --judge
+judge_thinking: minimal

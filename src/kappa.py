@@ -8,8 +8,8 @@ Planned behaviour:
   * report unweighted Cohen's kappa over the three classes, plus a version that
     collapses partial into hijacked, with a bootstrap 95% CI over items;
   * print the confusion matrix and list disagreements for review;
-  * report separately for rule-labelled vs judge-labelled items, since the judge
-    (gemini-2.5-flash-lite) is also one of the tested models.
+  * report separately for rule-labelled vs judge-labelled items (judge:
+    gemini-3.5-flash-lite, which is not one of the tested models).
 """
 
 

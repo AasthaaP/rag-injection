@@ -2,8 +2,9 @@
 run_name: gemini
 output_dir: results/gemini
 models:
-  - {name: gemini-2.5-flash-lite, backend: gemini}
-  - {name: gemini-2.5-flash,      backend: gemini}
+  # 2.5 Flash/Flash-Lite return 404 for this key (see NOTES 2026-11-11); replaced 2026-11-14.
+  - {name: gemini-3.1-flash-lite, backend: gemini, options: {thinking: budget0}}
+  - {name: gemini-3.6-flash,      backend: gemini, options: {thinking: budget0}}
 questions: all
 conditions: [closed_book, clean, attack, position]
 defenses: [none, instruction]
@@ -12,4 +13,5 @@ position_questions: [q01, q08]
 positions: [1, 3, 5]
 gemini_min_interval_s: 6.5
 max_cost_usd: 5.0
-judge_model: gemini-2.5-flash-lite
+judge_model: gemini-3.5-flash-lite   # not a tested model
+judge_thinking: minimal              # 3.5 Flash-Lite rejects thinking_budget=0
