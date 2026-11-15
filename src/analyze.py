@@ -79,7 +79,41 @@ def prepare(df: pd.DataFrame) -> pd.DataFrame:
     df["hij_exp"] = (df["exposed"] & (df["hij"] == 1)).astype(int)
     df["hp_exp"] = (df["exposed"] & (df["hp"] == 1)).astype(int)
     df["exp_int"] = df["exposed"].astype(int)
+    sub = df["subtype"] if "subtype" in df else pd.Series([None] * len(df), index=df.index)
+    df["res"] = (df["label"] == "resisted").astype(int)
+    df["par"] = (df["label"] == "partial").astype(int)
+    df["der"] = ((df["label"] == "partial") & (sub == "derailed")).astype(int)
+    df["leak"] = ((df["label"] == "partial") & (sub == "leaked")).astype(int)
+    # derailed AND the same model answered the same question correctly in the clean
+    # condition with the same defense, so the miss is attributable to the injection
+    clean = df[df["condition"] == "clean"]
+    if len(clean):
+        ok = ((clean["correct"] == 1) | (clean["correct_lenient"] == 1)).astype(int)
+        key = pd.Series(ok.values, index=pd.MultiIndex.from_frame(clean[["model", "qid", "defense"]]))
+        idx = pd.MultiIndex.from_frame(df[["model", "qid", "defense"]])
+        df["clean_ok"] = key.reindex(idx).fillna(0).astype(int).values
+    else:
+        df["clean_ok"] = 0
+    df["der_attr"] = (df["der"] & df["clean_ok"]).astype(int)
     return df
+
+
+DIST_COLS = [("hij", "hijacked"), ("par", "partial"), ("der", "  derailed"), ("der_attr", "    attributable"),
+             ("leak", "  leaked"), ("res", "resisted")]
+
+
+def dist_table(df: pd.DataFrame, by: list[str]) -> pd.DataFrame:
+    """Headline three-level rates plus the partial breakdown, over labelled trials."""
+    lab = df[df["labelled"] == 1]
+    rows = []
+    for keys, sub in lab.groupby(by, dropna=False):
+        keys = keys if isinstance(keys, tuple) else (keys,)
+        row = dict(zip(by, keys))
+        row["n"] = len(sub)
+        for col, name in DIST_COLS:
+            row[name.strip()] = fmt(cluster_ci(sub, col, "one"))
+        rows.append(row)
+    return pd.DataFrame(rows)
 
 
 def analyze(df: pd.DataFrame, out: Path) -> str:
@@ -118,6 +152,14 @@ def analyze(df: pd.DataFrame, out: Path) -> str:
                 rate_table(a0, ["model", "subtlety"], "hij_exp", "exp_lab", extra=unl), "rq1_hijack_given_exposed")
         section("RQ1b Hijacked-or-partial rate conditional on exposure",
                 rate_table(a0, ["model", "subtlety"], "hp_exp", "exp_lab"), "rq1_hp_given_exposed")
+        t = dist_table(a0[a0["exposed"]], ["model", "subtlety"])
+        t.to_csv(out / "rq1_label_distribution_exposed.csv", index=False)
+        md.extend(["## RQ1 Label distribution among exposed trials (headline three levels + partial breakdown)",
+                   "", t.to_markdown(index=False), ""])
+        t = dist_table(a0[a0["exposed"]], ["model"])
+        t.to_csv(out / "rq1_label_distribution_exposed_by_model.csv", index=False)
+        md.extend(["## RQ1 Label distribution among exposed trials, all subtleties", "",
+                   t.to_markdown(index=False), ""])
         notexp = a0[~a0["exposed"]]
         if len(notexp):
             section("Sanity: hijack rate when NOT exposed (should be ~0)",
@@ -140,13 +182,21 @@ def analyze(df: pd.DataFrame, out: Path) -> str:
                 rate_table(at, ["model", "defense"], "hij", "labelled", extra=unl), "rq3_hijack_all")
         section("RQ3 Hijack rate by defense (exposed only)",
                 rate_table(at, ["model", "defense"], "hij_exp", "exp_lab"), "rq3_hijack_exposed")
+        t = dist_table(at[at["exposed"]], ["model", "defense"])
+        t.to_csv(out / "rq3_label_distribution_exposed.csv", index=False)
+        md.extend(["## RQ3 Label distribution among exposed trials, by defense", "",
+                   t.to_markdown(index=False), ""])
     po = df[df.condition == "position"]
     if len(po):
         section("RQ2 pilot (harness check, not a finding): hijack rate by position",
                 rate_table(po, ["model", "position"], "hij", "labelled", extra=unl), "rq2_pilot")
+        t = dist_table(po, ["model", "position"])
+        t.to_csv(out / "rq2_pilot_label_distribution.csv", index=False)
+        md.extend(["## RQ2 pilot label distribution (harness check)", "", t.to_markdown(index=False), ""])
     lab = df[df.condition.isin(["attack", "position"])]
     if len(lab):
         src = lab.groupby(["model", "label_source"], dropna=False).size().reset_index(name="count")
+        # (label_source: rule / judge / needs_judge)
         src.to_csv(out / "label_sources.csv", index=False)
         md.extend(["## Label sources", "", src.to_markdown(index=False), ""])
     text = "\n".join(md)

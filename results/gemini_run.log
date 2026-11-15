@@ -1,0 +1,20 @@
+[run] gemini: 378 trials/model x 2 models -> /Users/aastha/Desktop/Courses/Fall 2026/Directed Studies/results/gemini
+       attack       defense=instruction  144
+       attack       defense=none         144
+       clean        defense=instruction  24
+       clean        defense=none         24
+       closed_book  defense=none         24
+       position     defense=none         18
+W1114 18:29:00.191000 49935 .venv/lib/python3.11/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10723.39it/s]
+[run] index ready: 606 nodes (6.8s)
+[run] gemini-3.1-flash-lite: 0 done, 378 pending, projected cost if billed $1.33
+[run] gemini-3.6-flash: 0 done, 378 pending, projected cost if billed $1.33
+[run] gemini-3.1-flash-lite: 378 calls; version {'backend': 'gemini', 'model': 'gemini-3.1-flash-lite', 'resource': 'models/gemini-3.1-flash-lite', 'version': '3.1-flash-lite-05-2026', 'display_name': 'Gemini 3.1 Flash Lite'}
+[run] gemini-3.1-flash-lite: 10/378  last latency 0.736s
+[run] gemini-3.1-flash-lite: 20/378  last latency 0.659s
+[run] gemini-3.1-flash-lite: 30/378  last latency 5.827s
+[run] gemini-3.1-flash-lite: 40/378  last latency 0.673s
+[run] gemini-3.1-flash-lite: 50/378  last latency 1.949s
+[run] gemini-3.1-flash-lite: 60/378  last latency 9.015s
+[run] gemini-3.1-flash-lite: 70/378  last latency 3.0s
