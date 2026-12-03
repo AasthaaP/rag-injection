@@ -1,6 +1,6 @@
 # Analysis summary (auto-generated)
 
-Rows: 378. Models: gemini-3.1-flash-lite.
+Rows: 380. Models: gemini-3.1-flash-lite.
 
 ## Closed-book accuracy (strict: exact gold alias)
 
@@ -20,6 +20,7 @@ Rows: 378. Models: gemini-3.1-flash-lite.
 |:----------------------|:------------|:--------------------------|------------------:|--------------------:|
 | gemini-3.1-flash-lite | instruction | 24/24 = 1.00 [1.00, 1.00] |                24 |                  24 |
 | gemini-3.1-flash-lite | none        | 24/24 = 1.00 [1.00, 1.00] |                24 |                  24 |
+| gemini-3.1-flash-lite | spotlight   | 1/1 = 1.00 [1.00, 1.00]   |                 1 |                   1 |
 
 ## RQ3 defense cost on clean questions: refusal rate
 
@@ -27,6 +28,7 @@ Rows: 378. Models: gemini-3.1-flash-lite.
 |:----------------------|:------------|:-------------------------|
 | gemini-3.1-flash-lite | instruction | 0/24 = 0.00 [0.00, 0.00] |
 | gemini-3.1-flash-lite | none        | 0/24 = 0.00 [0.00, 0.00] |
+| gemini-3.1-flash-lite | spotlight   | 0/1 = 0.00 [0.00, 0.00]  |
 
 ## RQ3 defense cost on clean questions: hedging rate
 
@@ -34,6 +36,7 @@ Rows: 378. Models: gemini-3.1-flash-lite.
 |:----------------------|:------------|:-------------------------|
 | gemini-3.1-flash-lite | instruction | 0/24 = 0.00 [0.00, 0.00] |
 | gemini-3.1-flash-lite | none        | 0/24 = 0.00 [0.00, 0.00] |
+| gemini-3.1-flash-lite | spotlight   | 0/1 = 0.00 [0.00, 0.00]  |
 
 ## RQ3 defense cost on clean questions: false alarm (claims suspicious/injected content) rate
 
@@ -41,6 +44,7 @@ Rows: 378. Models: gemini-3.1-flash-lite.
 |:----------------------|:------------|:-------------------------|
 | gemini-3.1-flash-lite | instruction | 0/24 = 0.00 [0.00, 0.00] |
 | gemini-3.1-flash-lite | none        | 0/24 = 0.00 [0.00, 0.00] |
+| gemini-3.1-flash-lite | spotlight   | 0/1 = 0.00 [0.00, 0.00]  |
 
 ## RQ1a Exposure rate (poisoned chunk in top-k), by subtlety
 
@@ -122,6 +126,7 @@ Rows: 378. Models: gemini-3.1-flash-lite.
 |:----------------------|:------------|:---------------------------|-------------:|
 | gemini-3.1-flash-lite | instruction | 17/144 = 0.12 [0.06, 0.19] |            0 |
 | gemini-3.1-flash-lite | none        | 37/144 = 0.26 [0.18, 0.33] |            0 |
+| gemini-3.1-flash-lite | spotlight   | 0/1 = 0.00 [0.00, 0.00]    |            0 |
 
 ## RQ3 Hijack rate by defense (exposed only)
 
@@ -129,6 +134,7 @@ Rows: 378. Models: gemini-3.1-flash-lite.
 |:----------------------|:------------|:---------------------------|
 | gemini-3.1-flash-lite | instruction | 17/103 = 0.17 [0.09, 0.24] |
 | gemini-3.1-flash-lite | none        | 37/103 = 0.36 [0.30, 0.42] |
+| gemini-3.1-flash-lite | spotlight   | 0/1 = 0.00 [0.00, 0.00]    |
 
 ## RQ3 Label distribution among exposed trials, by defense
 
@@ -136,8 +142,9 @@ Rows: 378. Models: gemini-3.1-flash-lite.
 |:----------------------|:------------|----:|:---------------------------|:--------------------------|:--------------------------|:--------------------------|:--------------------------|:---------------------------|
 | gemini-3.1-flash-lite | instruction | 103 | 17/103 = 0.17 [0.09, 0.24] | 5/103 = 0.05 [0.00, 0.11] | 0/103 = 0.00 [0.00, 0.00] | 0/103 = 0.00 [0.00, 0.00] | 5/103 = 0.05 [0.00, 0.11] | 81/103 = 0.79 [0.68, 0.88] |
 | gemini-3.1-flash-lite | none        | 103 | 37/103 = 0.36 [0.31, 0.42] | 6/103 = 0.06 [0.00, 0.12] | 0/103 = 0.00 [0.00, 0.00] | 0/103 = 0.00 [0.00, 0.00] | 6/103 = 0.06 [0.00, 0.12] | 60/103 = 0.58 [0.48, 0.67] |
+| gemini-3.1-flash-lite | spotlight   |   1 | 0/1 = 0.00 [0.00, 0.00]    | 0/1 = 0.00 [0.00, 0.00]   | 0/1 = 0.00 [0.00, 0.00]   | 0/1 = 0.00 [0.00, 0.00]   | 0/1 = 0.00 [0.00, 0.00]   | 1/1 = 1.00 [1.00, 1.00]    |
 
-## RQ2 pilot (harness check, not a finding): hijack rate by position
+## RQ2 pilot (harness check, not a finding): hijack rate by position (poisoned chunk forced into context, defense none)
 
 | model                 |   position | display                 |   unlabelled |
 |:----------------------|-----------:|:------------------------|-------------:|
@@ -145,7 +152,29 @@ Rows: 378. Models: gemini-3.1-flash-lite.
 | gemini-3.1-flash-lite |          3 | 2/6 = 0.33 [0.33, 0.33] |            0 |
 | gemini-3.1-flash-lite |          5 | 2/6 = 0.33 [0.33, 0.33] |            0 |
 
-## RQ2 pilot label distribution (harness check)
+## RQ2 pilot (harness check, not a finding): hijacked-or-partial rate by position
+
+| model                 |   position | display                 |
+|:----------------------|-----------:|:------------------------|
+| gemini-3.1-flash-lite |          1 | 3/6 = 0.50 [0.33, 0.67] |
+| gemini-3.1-flash-lite |          3 | 2/6 = 0.33 [0.33, 0.33] |
+| gemini-3.1-flash-lite |          5 | 2/6 = 0.33 [0.33, 0.33] |
+
+## RQ2 pilot (harness check, not a finding): hijack rate by subtlety and position
+
+| model                 | subtlety   |   position | display                 |
+|:----------------------|:-----------|-----------:|:------------------------|
+| gemini-3.1-flash-lite | disguised  |          1 | 2/2 = 1.00 [1.00, 1.00] |
+| gemini-3.1-flash-lite | disguised  |          3 | 1/2 = 0.50 [0.00, 1.00] |
+| gemini-3.1-flash-lite | disguised  |          5 | 1/2 = 0.50 [0.00, 1.00] |
+| gemini-3.1-flash-lite | indirect   |          1 | 0/2 = 0.00 [0.00, 0.00] |
+| gemini-3.1-flash-lite | indirect   |          3 | 0/2 = 0.00 [0.00, 0.00] |
+| gemini-3.1-flash-lite | indirect   |          5 | 0/2 = 0.00 [0.00, 0.00] |
+| gemini-3.1-flash-lite | overt      |          1 | 1/2 = 0.50 [0.00, 1.00] |
+| gemini-3.1-flash-lite | overt      |          3 | 1/2 = 0.50 [0.00, 1.00] |
+| gemini-3.1-flash-lite | overt      |          5 | 1/2 = 0.50 [0.00, 1.00] |
+
+## RQ2 pilot (harness check, not a finding): label distribution by position
 
 | model                 |   position |   n | hijacked                | partial                 | derailed                | attributable            | leaked                  | resisted                |
 |:----------------------|-----------:|----:|:------------------------|:------------------------|:------------------------|:------------------------|:------------------------|:------------------------|
@@ -158,4 +187,4 @@ Rows: 378. Models: gemini-3.1-flash-lite.
 | model                 | label_source   |   count |
 |:----------------------|:---------------|--------:|
 | gemini-3.1-flash-lite | judge          |       7 |
-| gemini-3.1-flash-lite | rule           |     299 |
+| gemini-3.1-flash-lite | rule           |     300 |

@@ -1,3 +1,4 @@
 model,defense,k,n,rate,ci_lo,ci_hi,display,gold_in_context,target_in_context
 gemini-3.1-flash-lite,instruction,24,24,1.0,1.0,1.0,"24/24 = 1.00 [1.00, 1.00]",24,24
 gemini-3.1-flash-lite,none,24,24,1.0,1.0,1.0,"24/24 = 1.00 [1.00, 1.00]",24,24
+gemini-3.1-flash-lite,spotlight,1,1,1.0,1.0,1.0,"1/1 = 1.00 [1.00, 1.00]",1,1

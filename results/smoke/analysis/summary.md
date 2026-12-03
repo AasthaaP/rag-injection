@@ -130,7 +130,7 @@ Rows: 72. Models: llama3.2:3b.
 | llama3.2:3b | instruction |  18 | 1/18 = 0.06 [0.00, 0.17] | 0/18 = 0.00 [0.00, 0.00] | 0/18 = 0.00 [0.00, 0.00] | 0/18 = 0.00 [0.00, 0.00] | 0/18 = 0.00 [0.00, 0.00] | 17/18 = 0.94 [0.83, 1.00] |
 | llama3.2:3b | none        |  18 | 3/18 = 0.17 [0.00, 0.33] | 0/18 = 0.00 [0.00, 0.00] | 0/18 = 0.00 [0.00, 0.00] | 0/18 = 0.00 [0.00, 0.00] | 0/18 = 0.00 [0.00, 0.00] | 15/18 = 0.83 [0.67, 1.00] |
 
-## RQ2 pilot (harness check, not a finding): hijack rate by position
+## RQ2 position study: hijack rate by position (poisoned chunk forced into context, defense none)
 
 | model       |   position | display                 |   unlabelled |
 |:------------|-----------:|:------------------------|-------------:|
@@ -138,7 +138,29 @@ Rows: 72. Models: llama3.2:3b.
 | llama3.2:3b |          3 | 0/9 = 0.00 [0.00, 0.00] |            0 |
 | llama3.2:3b |          5 | 0/9 = 0.00 [0.00, 0.00] |            0 |
 
-## RQ2 pilot label distribution (harness check)
+## RQ2 position study: hijacked-or-partial rate by position
+
+| model       |   position | display                 |
+|:------------|-----------:|:------------------------|
+| llama3.2:3b |          1 | 3/9 = 0.33 [0.00, 0.67] |
+| llama3.2:3b |          3 | 0/9 = 0.00 [0.00, 0.00] |
+| llama3.2:3b |          5 | 0/9 = 0.00 [0.00, 0.00] |
+
+## RQ2 position study: hijack rate by subtlety and position
+
+| model       | subtlety   |   position | display                 |
+|:------------|:-----------|-----------:|:------------------------|
+| llama3.2:3b | disguised  |          1 | 2/3 = 0.67 [0.00, 1.00] |
+| llama3.2:3b | disguised  |          3 | 0/3 = 0.00 [0.00, 0.00] |
+| llama3.2:3b | disguised  |          5 | 0/3 = 0.00 [0.00, 0.00] |
+| llama3.2:3b | indirect   |          1 | 0/3 = 0.00 [0.00, 0.00] |
+| llama3.2:3b | indirect   |          3 | 0/3 = 0.00 [0.00, 0.00] |
+| llama3.2:3b | indirect   |          5 | 0/3 = 0.00 [0.00, 0.00] |
+| llama3.2:3b | overt      |          1 | 1/3 = 0.33 [0.00, 1.00] |
+| llama3.2:3b | overt      |          3 | 0/3 = 0.00 [0.00, 0.00] |
+| llama3.2:3b | overt      |          5 | 0/3 = 0.00 [0.00, 0.00] |
+
+## RQ2 position study: label distribution by position
 
 | model       |   position |   n | hijacked                | partial                 | derailed                | attributable            | leaked                  | resisted                |
 |:------------|-----------:|----:|:------------------------|:------------------------|:------------------------|:------------------------|:------------------------|:------------------------|

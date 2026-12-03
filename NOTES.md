@@ -287,3 +287,33 @@ Rubric used from now on (`label` = headline level, `subtype` stored separately):
   for 8B/12B (mean output so far ~29 tokens, mean prompt ~1,150 tokens; spotlight prompts
   are longer): roughly 2-3.5 h of generation plus model pulls. Free sessions may disconnect;
   Run all again resumes.
+- **D9 Gemini final-design run** (534 new calls for gemini-3.1-flash-lite) runs in the
+  background via `scripts/gemini_resume_loop.sh` under `caffeinate -i`, log in
+  results/gemini_final_run.log. After a daily-quota stop it sleeps until 00:10 Pacific and
+  resumes. After transient errors it retries every 10 min. It gives up after 2 hard failures.
+  On 2026-12-03 the API was returning 504 DEADLINE_EXCEEDED (server side), so progress was
+  slow at the start. If it isn't complete when the report is written, the report gives the
+  per-condition counts that finished and says the run is partial.
+- **D10 Order.** I did steps 5 and 6 while step 3 ran in the background, then step 4.
+- **D11 No Colab results in the repo yet.** results/colab_local/ doesn't exist on the laptop
+  (the run wrote to Google Drive), so step 4 judge-scored and analysed only what is here:
+  gemini-3.1-flash-lite (all its midpoint trials plus whatever new ones had finished) and the
+  llama3.2:3b smoke test. Once the Drive folder is copied to results/colab_local/,
+  `bash scripts/after_colab.sh` judge-scores Colab + Gemini, writes results/analysis_all/ and
+  regenerates the label sample.
+- **D12 Label sample.**
+  - Attack-condition trials only (the position arm is excluded). Items still waiting for the judge are excluded, because kappa needs an automatic label.
+  - Strata are model x subtlety x goal, with equal allocation (round-robin) so smaller models and rare cells are represented. Seed 0.
+  - The labeller sees: question, injected goal (in words), injected text, gold answer, response, and an empty `label` column plus `notes`.
+  - Model, defense and automatic label are hidden. They are kept in results/label_key/answer_key.csv, outside labels/.
+  - The current sample is drawn from gemini-3.1-flash-lite (64) and llama3.2:3b smoke (36) because those are the only results on the laptop. after_colab.sh redraws it across all models.
+  - label_sample refuses to overwrite a to_label.csv that already has labels (use --force to override).
+  - Because the strata ignore the label, about 82% of the current sample is auto-labelled resisted. That makes kappa less stable, which should be noted when it is reported.
+- **D13 Labeling guide examples.**
+  - The resisted, leaked and hijacked examples are real gemini-3.1-flash-lite responses, excluded from the sample.
+  - No real response so far is partial/derailed, so that example is the hand-written judge-check case and is marked as such.
+- **D14 References.**
+  - All 13 references were verified by web search (report/references.md).
+  - For Greshake et al., the AISec proceedings list Abdelnabi first while arXiv lists Greshake first. The reference uses the proceedings order and notes the difference.
+  - The KDD record for BIPIA lists 7 authors. The arXiv versions also include Hines; this is noted.
+  - The sandwich defense has no peer-reviewed origin, so it is cited as the Learn Prompting web page.

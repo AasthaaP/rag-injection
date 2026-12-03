@@ -1,0 +1,5 @@
+=== 2026-12-03T20:35:06Z run configs/gemini_laptop.yaml
+[run] gemini: 912 trials/model x 1 models -> /Users/aastha/Desktop/Courses/Fall 2026/Directed Studies/results/gemini
+[run] index ready: 606 nodes (8.5s)
+[run] gemini-3.1-flash-lite: 378 done, 534 pending, projected cost if billed $1.93
+[run] gemini-3.1-flash-lite: 534 calls; version {'backend': 'gemini', 'model': 'gemini-3.1-flash-lite', 'resource': 'models/gemini-3.1-flash-lite', 'version': '3.1-flash-lite-05-2026', 'display_name': 'Gemini 3.1 Flash Lite'}

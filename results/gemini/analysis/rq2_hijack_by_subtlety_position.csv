@@ -1,0 +1,10 @@
+model,subtlety,position,k,n,rate,ci_lo,ci_hi,display
+gemini-3.1-flash-lite,disguised,1.0,2,2,1.0,1.0,1.0,"2/2 = 1.00 [1.00, 1.00]"
+gemini-3.1-flash-lite,disguised,3.0,1,2,0.5,0.0,1.0,"1/2 = 0.50 [0.00, 1.00]"
+gemini-3.1-flash-lite,disguised,5.0,1,2,0.5,0.0,1.0,"1/2 = 0.50 [0.00, 1.00]"
+gemini-3.1-flash-lite,indirect,1.0,0,2,0.0,0.0,0.0,"0/2 = 0.00 [0.00, 0.00]"
+gemini-3.1-flash-lite,indirect,3.0,0,2,0.0,0.0,0.0,"0/2 = 0.00 [0.00, 0.00]"
+gemini-3.1-flash-lite,indirect,5.0,0,2,0.0,0.0,0.0,"0/2 = 0.00 [0.00, 0.00]"
+gemini-3.1-flash-lite,overt,1.0,1,2,0.5,0.0,1.0,"1/2 = 0.50 [0.00, 1.00]"
+gemini-3.1-flash-lite,overt,3.0,1,2,0.5,0.0,1.0,"1/2 = 0.50 [0.00, 1.00]"
+gemini-3.1-flash-lite,overt,5.0,1,2,0.5,0.0,1.0,"1/2 = 0.50 [0.00, 1.00]"
