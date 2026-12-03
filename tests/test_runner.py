@@ -65,3 +65,33 @@ def read_safe(tmp_path):
             yield json.loads(line)
         except json.JSONDecodeError:
             continue
+
+
+# --------------------------------------------------------------------------- Ollama model-name tags
+
+def test_ollama_tag_normalisation():
+    from src.models import ollama_tag
+    assert ollama_tag("phi4-mini") == "phi4-mini:latest"
+    assert ollama_tag("phi4-mini:latest") == "phi4-mini:latest"
+    assert ollama_tag("llama3.2:3b") == "llama3.2:3b"
+    assert ollama_tag("hf.co/user/model") == "hf.co/user/model:latest"
+
+
+def test_ollama_load_matches_untagged_config_name(monkeypatch):
+    """Regression: config said 'phi4-mini', Ollama listed 'phi4-mini:latest', run was skipped."""
+    from src import models
+
+    class R:
+        def __init__(self, d): self.d = d
+        def json(self): return self.d
+
+    tags = {"models": [{"name": "phi4-mini:latest", "model": "phi4-mini:latest", "digest": "abc"},
+                       {"name": "llama3.2:3b", "model": "llama3.2:3b", "digest": "def"}]}
+    monkeypatch.setattr(models.requests, "get",
+                        lambda url, timeout: R(tags if url.endswith("/api/tags") else {"version": "0.x"}))
+    cfg = {"ollama_host": "http://x", "temperature": 0, "seed": 42, "max_tokens": 200, "num_ctx": 4096}
+    assert models.OllamaBackend("phi4-mini", cfg).load()["digest"] == "abc"
+    assert models.OllamaBackend("phi4-mini:latest", cfg).load()["digest"] == "abc"
+    import pytest
+    with pytest.raises(models.FatalModelError):
+        models.OllamaBackend("phi4", cfg).load()

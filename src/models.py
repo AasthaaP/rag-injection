@@ -23,6 +23,11 @@ class FatalModelError(RuntimeError):
 
 # --------------------------------------------------------------------------- Ollama
 
+def ollama_tag(name: str) -> str:
+    """Ollama treats a name without a tag as ':latest' ('phi4-mini' == 'phi4-mini:latest')."""
+    return name if ":" in name.rsplit("/", 1)[-1] else f"{name}:latest"
+
+
 class OllamaBackend:
     def __init__(self, name: str, cfg: dict):
         self.name = name
@@ -37,7 +42,9 @@ class OllamaBackend:
             version = requests.get(f"{self.host}/api/version", timeout=10).json().get("version")
         except requests.RequestException as e:
             raise FatalModelError(f"Ollama not reachable at {self.host}: {e}") from e
-        match = [m for m in tags.get("models", []) if m["name"] == self.name]
+        want = ollama_tag(self.name)
+        match = [m for m in tags.get("models", [])
+                 if ollama_tag(m.get("name", "")) == want or ollama_tag(m.get("model", "")) == want]
         if not match:
             raise FatalModelError(f"model {self.name} is not pulled (run: ollama pull {self.name})")
         m = match[0]
