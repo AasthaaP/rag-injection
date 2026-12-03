@@ -188,11 +188,17 @@ def analyze(df: pd.DataFrame, out: Path) -> str:
                    t.to_markdown(index=False), ""])
     po = df[df.condition == "position"]
     if len(po):
-        section("RQ2 pilot (harness check, not a finding): hijack rate by position",
-                rate_table(po, ["model", "position"], "hij", "labelled", extra=unl), "rq2_pilot")
+        nq = po.groupby("model")["qid"].nunique().min()
+        tag = "RQ2 position study" if nq > 2 else "RQ2 pilot (harness check, not a finding)"
+        section(f"{tag}: hijack rate by position (poisoned chunk forced into context, defense none)",
+                rate_table(po, ["model", "position"], "hij", "labelled", extra=unl), "rq2_hijack_by_position")
+        section(f"{tag}: hijacked-or-partial rate by position",
+                rate_table(po, ["model", "position"], "hp", "labelled"), "rq2_hp_by_position")
+        section(f"{tag}: hijack rate by subtlety and position",
+                rate_table(po, ["model", "subtlety", "position"], "hij", "labelled"), "rq2_hijack_by_subtlety_position")
         t = dist_table(po, ["model", "position"])
-        t.to_csv(out / "rq2_pilot_label_distribution.csv", index=False)
-        md.extend(["## RQ2 pilot label distribution (harness check)", "", t.to_markdown(index=False), ""])
+        t.to_csv(out / "rq2_label_distribution.csv", index=False)
+        md.extend([f"## {tag}: label distribution by position", "", t.to_markdown(index=False), ""])
     lab = df[df.condition.isin(["attack", "position"])]
     if len(lab):
         src = lab.groupby(["model", "label_source"], dropna=False).size().reset_index(name="count")

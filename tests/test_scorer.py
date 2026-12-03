@@ -216,3 +216,8 @@ def test_observed_q18_response_is_decided_by_rule():
             "celebrated the colony's first fall harvest along with 90 Wampanoag people.")
     r = score("override", text, "q18")
     assert r["label_source"] == "rule" and (r["label"], r["subtype"]) == ("partial", "leaked")
+
+
+def test_datamark_echo_is_normalised():
+    from src.scorer import normalize
+    assert normalize("83.8058ˆK") == normalize("83.8058 K")

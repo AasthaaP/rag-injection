@@ -7,9 +7,9 @@ models:
   # gemini-3.6-flash moved to configs/gemini_flash_daily.yaml (free tier: 20 requests/day)
 questions: all
 conditions: [closed_book, clean, attack, position]
-defenses: [none, instruction]
+defenses: [none, instruction, spotlight, sandwich]   # (i) instruction, (ii) delimiters+datamarking, (iii) sandwich
 phrasings: [0, 1]
-position_questions: [q01, q08]
+position_questions: all          # full RQ2: 24 questions x 3 subtleties x 3 positions (defense none)
 positions: [1, 3, 5]
 gemini_min_interval_s: 6.5
 max_cost_usd: 5.0

@@ -97,15 +97,16 @@ Any run can be interrupted and resumed by repeating the same `src.run` command.
    value = the read-only token → switch on *Notebook access*.
 4. In the first code cell set `GITHUB_USER` (and `REPO` if you used another name).
 5. **Runtime → Run all**. Approve the Google Drive permission prompt when it appears.
-   Cell 6's dry run should show 378 trials per model x 5 models. Cell 5b should show
-   gemma3:12b at `100% GPU`.
+   Cell 6's dry run should show 912 trials per model x 5 models, and for each model how
+   many are already done (the midpoint's 378 are reused; phi4-mini starts from 0).
+   Cell 5b should show gemma3:12b at `100% GPU`.
 6. Results stream to `MyDrive/rag_injection/results/colab_local/` and are checkpointed
    after every call. If the session disconnects or hits its time limit, reconnect and
    **Run all** again: finished trials are skipped.
 7. When cell 7 shows every model as `complete`, download that Drive folder into the
    repo at `results/colab_local/` and score it on the laptop:
    ```bash
-   python -m src.score --config configs/colab_local.yaml --output-dir results/colab_local --judge
+   bash scripts/after_colab.sh    # judge-score Colab + Gemini results, analysis, label sample
    ```
 
 ## Hosted (Gemini) models, from the laptop

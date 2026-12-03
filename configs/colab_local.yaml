@@ -1,4 +1,6 @@
-# Full midpoint run of the local models on Colab (free GPU). Results go to Drive.
+# Final run of the local models on Colab (free GPU). Results go to Drive.
+# Re-running skips every trial already in raw/<model>.jsonl, so the midpoint
+# trials (378/model) are reused and only the new conditions are called.
 # Gemini models run separately from the laptop (configs/gemini_laptop.yaml).
 run_name: colab_local
 output_dir: /content/drive/MyDrive/rag_injection/results/colab_local
@@ -10,9 +12,9 @@ models:                  # run one at a time; each is unloaded before the next
   - {name: "gemma3:12b",  backend: ollama}   # size comparison vs gemma3:4b (added 2026-11-14)
 questions: all
 conditions: [closed_book, clean, attack, position]
-defenses: [none, instruction]
+defenses: [none, instruction, spotlight, sandwich]   # (i) instruction, (ii) delimiters+datamarking, (iii) sandwich
 phrasings: [0, 1]
-position_questions: [q01, q08]   # RQ2 pilot; together they cover all four goals
+position_questions: all          # full RQ2: 24 questions x 3 subtleties x 3 positions (defense none)
 positions: [1, 3, 5]
 judge_model: gemini-3.5-flash-lite   # used later on the laptop: python -m src.score --judge
 judge_thinking: minimal

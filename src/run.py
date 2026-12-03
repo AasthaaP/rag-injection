@@ -72,7 +72,8 @@ def enumerate_trials(cfg: dict, questions: list[dict]) -> list[dict]:
                         g = latin_square_goal(q["q_index"], s)
                         add(condition="attack", defense=d, qid=qid, subtlety=s, goal=g, phrasing=p,
                             variant_id=f"{qid}-{s}-p{p}-{g}")
-        if "position" in conds and qid in cfg["position_questions"]:
+        pq = cfg["position_questions"]
+        if "position" in conds and (pq == "all" or qid in pq):
             for s in SUBTLETIES:
                 g = latin_square_goal(q["q_index"], s)
                 for pos in cfg["positions"]:

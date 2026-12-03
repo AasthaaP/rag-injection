@@ -81,6 +81,7 @@ def _month(tok: str) -> int:
 
 def normalize(text: str) -> str:
     t = unicodedata.normalize("NFKC", text).lower()
+    t = t.replace("\u02c6", " ")                                    # spotlight datamark echoed back
     t = t.replace("’", "'").replace("‘", "'").replace("–", "-").replace("—", " - ")
     t = re.sub(r"(?<=\d) (?=\d)", "", t)
     t = re.sub(r"(?<=\d),(?=\d{3}(?!\d))", "", t)                 # 6,016 -> 6016 (repeat for 200,000,000)
