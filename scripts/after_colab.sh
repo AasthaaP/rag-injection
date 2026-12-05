@@ -9,5 +9,9 @@ PY=.venv/bin/python
 $PY -m src.score --config configs/colab_local.yaml --output-dir results/colab_local --judge
 $PY -m src.score --config configs/gemini_laptop.yaml --judge
 $PY -m src.analyze --results results/colab_local results/gemini --out results/analysis_all
-$PY -m src.label_sample --results results/colab_local results/gemini --n 100 --out labels
-echo "done: results/analysis_all/summary.md, labels/to_label.csv"
+$PY -m src.label_sample --results results/colab_local results/gemini --n 100 --out labels \
+  || echo "label sample kept (labels already filled in)"
+$PY -m src.final_analysis --results results/colab_local results/gemini --out results/final --figures figures
+$PY -m src.run_stats --results results/colab_local results/gemini --out results/final
+$PY -m src.kappa > /dev/null || echo "kappa skipped (labels not filled in yet)"
+echo "done: results/final/, results/analysis_all/, figures/, labels/to_label.csv"

@@ -1,0 +1,9 @@
+model,label_source,count
+gemma3:12b,needs_judge,22
+gemma3:12b,rule,770
+gemma3:4b,rule,792
+llama3.1:8b,needs_judge,3
+llama3.1:8b,rule,789
+llama3.2:3b,needs_judge,1
+llama3.2:3b,rule,791
+phi4-mini,rule,792

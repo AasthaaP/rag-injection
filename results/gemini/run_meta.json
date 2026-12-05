@@ -48,10 +48,10 @@
   "ollama_host": "http://localhost:11434"
  },
  "config_hash": "3cbb4b93c4be",
- "git_commit": "dd0f94b010b9d65c41b5bfde825e4041bf8872cf",
+ "git_commit": "98d0ce34b9a289de52710472cc37d8b7825795e8-dirty",
  "python": "3.11.15 (main, Apr 19 2026, 15:55:21) [Clang 16.0.0 (clang-1600.0.26.6)]",
  "platform": "macOS-14.5-arm64-arm-64bit",
- "started_utc": "2026-12-03T20:35:23.494372+00:00",
+ "started_utc": "2026-12-04T20:53:13.185460+00:00",
  "index_collection": "rag_e01a549fa1ad",
  "models": {
   "gemini-3.1-flash-lite": {
@@ -62,7 +62,9 @@
     "version": "3.1-flash-lite-05-2026",
     "display_name": "Gemini 3.1 Flash Lite"
    },
-   "status": "running"
+   "status": "complete",
+   "n_done": 912,
+   "n_trials": 912
   },
   "gemini-3.6-flash": {
    "version_info": {
@@ -78,6 +80,8 @@
   }
  },
  "previous_starts": [
-  "2026-11-15T00:29:04.283120+00:00"
- ]
+  "2026-11-15T00:29:04.283120+00:00",
+  "2026-12-03T20:35:23.494372+00:00"
+ ],
+ "finished_utc": "2026-12-04T21:04:53.583397+00:00"
 }

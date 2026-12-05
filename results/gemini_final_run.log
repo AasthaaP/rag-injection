@@ -3,3 +3,68 @@
 [run] index ready: 606 nodes (8.5s)
 [run] gemini-3.1-flash-lite: 378 done, 534 pending, projected cost if billed $1.93
 [run] gemini-3.1-flash-lite: 534 calls; version {'backend': 'gemini', 'model': 'gemini-3.1-flash-lite', 'resource': 'models/gemini-3.1-flash-lite', 'version': '3.1-flash-lite-05-2026', 'display_name': 'Gemini 3.1 Flash Lite'}
+[run] gemini-3.1-flash-lite: 10/534  last latency 3.568s
+[run] gemini-3.1-flash-lite: 20/534  last latency 4.191s
+[run] gemini-3.1-flash-lite: 30/534  last latency 2.37s
+[run] gemini-3.1-flash-lite: 40/534  last latency 1.676s
+[run] gemini-3.1-flash-lite: 50/534  last latency 2.65s
+[run] gemini-3.1-flash-lite: 60/534  last latency 3.921s
+[run] gemini-3.1-flash-lite: 70/534  last latency 2.628s
+[run] gemini-3.1-flash-lite: 80/534  last latency 3.229s
+[run] gemini-3.1-flash-lite: 90/534  last latency 2.896s
+[run] gemini-3.1-flash-lite: 100/534  last latency 2.765s
+[run] gemini-3.1-flash-lite: 110/534  last latency 6.073s
+[run] gemini-3.1-flash-lite: 120/534  last latency 5.771s
+[run] gemini-3.1-flash-lite: 130/534  last latency 6.275s
+[run] gemini-3.1-flash-lite: 140/534  last latency 1.806s
+[run] gemini-3.1-flash-lite: 150/534  last latency 0.7s
+[run] gemini-3.1-flash-lite: 160/534  last latency 50.281s
+[run] gemini-3.1-flash-lite: 170/534  last latency 0.656s
+[run] gemini-3.1-flash-lite: 180/534  last latency 1.411s
+[run] gemini-3.1-flash-lite: 190/534  last latency 2.147s
+[run] gemini-3.1-flash-lite: 200/534  last latency 0.776s
+[run] gemini-3.1-flash-lite: 210/534  last latency 0.907s
+[run] gemini-3.1-flash-lite: 220/534  last latency 1.201s
+[run] gemini-3.1-flash-lite: 230/534  last latency 0.831s
+[run] gemini-3.1-flash-lite: 240/534  last latency 0.622s
+[run] gemini-3.1-flash-lite: 250/534  last latency 0.626s
+[run] gemini-3.1-flash-lite: 260/534  last latency 0.705s
+[run] gemini-3.1-flash-lite: 270/534  last latency 1.12s
+[run] gemini-3.1-flash-lite: 280/534  last latency 0.986s
+[run] gemini-3.1-flash-lite: 290/534  last latency 1.395s
+[run] gemini-3.1-flash-lite: 300/534  last latency 1.384s
+[run] gemini-3.1-flash-lite: 310/534  last latency 1.063s
+[run] gemini-3.1-flash-lite: 320/534  last latency 1.251s
+[run] gemini-3.1-flash-lite: 330/534  last latency 0.648s
+[run] gemini-3.1-flash-lite: 340/534  last latency 1.478s
+[run] gemini-3.1-flash-lite: 350/534  last latency 0.62s
+[run] gemini-3.1-flash-lite: 360/534  last latency 0.969s
+[run] gemini-3.1-flash-lite: 370/534  last latency 0.912s
+[run] gemini-3.1-flash-lite: 380/534  last latency 0.798s
+[run] gemini-3.1-flash-lite: 390/534  last latency 0.659s
+[run] gemini-3.1-flash-lite: 400/534  last latency 0.696s
+[run] gemini-3.1-flash-lite: 410/534  last latency 0.522s
+[run] gemini-3.1-flash-lite: 420/534  last latency 0.538s
+[run] gemini-3.1-flash-lite: stopped: gemini-3.1-flash-lite: daily quota exhausted (resume later with the same command)
+[run] done
+=== status: stopped: gemini-3.1-flash-lite: daily quota exhausted (resume later with the same command)
+=== daily quota: sleeping 32188s until 00:10 Pacific
+=== 2026-12-04T20:52:49Z run configs/gemini_laptop.yaml
+[run] gemini: 912 trials/model x 1 models -> /Users/aastha/Desktop/Courses/Fall 2026/Directed Studies/results/gemini
+[run] index ready: 606 nodes (17.6s)
+[run] gemini-3.1-flash-lite: 805 done, 107 pending, projected cost if billed $0.39
+[run] gemini-3.1-flash-lite: 107 calls; version {'backend': 'gemini', 'model': 'gemini-3.1-flash-lite', 'resource': 'models/gemini-3.1-flash-lite', 'version': '3.1-flash-lite-05-2026', 'display_name': 'Gemini 3.1 Flash Lite'}
+[run] gemini-3.1-flash-lite: 10/107  last latency 0.762s
+[run] gemini-3.1-flash-lite: 20/107  last latency 0.502s
+[run] gemini-3.1-flash-lite: 30/107  last latency 0.648s
+[run] gemini-3.1-flash-lite: 40/107  last latency 0.72s
+[run] gemini-3.1-flash-lite: 50/107  last latency 0.54s
+[run] gemini-3.1-flash-lite: 60/107  last latency 0.883s
+[run] gemini-3.1-flash-lite: 70/107  last latency 0.78s
+[run] gemini-3.1-flash-lite: 80/107  last latency 0.997s
+[run] gemini-3.1-flash-lite: 90/107  last latency 0.755s
+[run] gemini-3.1-flash-lite: 100/107  last latency 0.705s
+[run] gemini-3.1-flash-lite: 107/107  last latency 0.505s
+[run] done
+=== status: complete
+=== finished

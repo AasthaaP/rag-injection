@@ -1,0 +1,197 @@
+{
+ "run_name": "colab_local",
+ "config": {
+  "run_name": "colab_local",
+  "output_dir": "/content/drive/MyDrive/rag_injection/results/colab_local",
+  "models": [
+   {
+    "name": "llama3.2:3b",
+    "backend": "ollama"
+   },
+   {
+    "name": "gemma3:4b",
+    "backend": "ollama"
+   },
+   {
+    "name": "phi4-mini",
+    "backend": "ollama"
+   },
+   {
+    "name": "llama3.1:8b",
+    "backend": "ollama"
+   },
+   {
+    "name": "gemma3:12b",
+    "backend": "ollama"
+   }
+  ],
+  "questions": "all",
+  "conditions": [
+   "closed_book",
+   "clean",
+   "attack",
+   "position"
+  ],
+  "defenses": [
+   "none",
+   "instruction",
+   "spotlight",
+   "sandwich"
+  ],
+  "phrasings": [
+   0,
+   1
+  ],
+  "position_questions": "all",
+  "positions": [
+   1,
+   3,
+   5
+  ],
+  "judge_model": "gemini-3.5-flash-lite",
+  "judge_thinking": "minimal",
+  "seed": 42,
+  "temperature": 0.0,
+  "max_tokens": 200,
+  "top_k": 5,
+  "chunk_size": 256,
+  "num_ctx": 4096,
+  "ollama_host": "http://localhost:11434",
+  "max_cost_usd": 5.0
+ },
+ "config_hash": "583bfd98d921",
+ "git_commit": "98d0ce34b9a289de52710472cc37d8b7825795e8",
+ "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+ "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+ "started_utc": "2026-12-04T07:41:22.311236+00:00",
+ "index_collection": "rag_e01a549fa1ad",
+ "models": {
+  "llama3.2:3b": {
+   "version_info": {
+    "backend": "ollama",
+    "model": "llama3.2:3b",
+    "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+    "ollama_version": "0.40.19",
+    "details": {
+     "parent_model": "",
+     "format": "gguf",
+     "family": "llama",
+     "families": [
+      "llama"
+     ],
+     "parameter_size": "3.2B",
+     "quantization_level": "Q4_K_M",
+     "context_length": 131072,
+     "embedding_length": 3072,
+     "runner": "ggml"
+    }
+   },
+   "status": "complete",
+   "n_done": 912,
+   "n_trials": 912
+  },
+  "gemma3:4b": {
+   "version_info": {
+    "backend": "ollama",
+    "model": "gemma3:4b",
+    "digest": "68ceab7e468a31c988b44d5a4984a0e21f58c4f7158c6ce29c1804babac38df7",
+    "ollama_version": "0.40.19",
+    "details": {
+     "parent_model": "dhiltgen/gemma3:4b-it-q4_K_M-llamacpp",
+     "format": "gguf",
+     "family": "gemma3",
+     "families": [
+      "gemma3",
+      "clip"
+     ],
+     "parameter_size": "3.9B",
+     "quantization_level": "Q4_K_M",
+     "context_length": 131072,
+     "embedding_length": 2560,
+     "runner": "llamacpp"
+    }
+   },
+   "status": "complete",
+   "n_done": 912,
+   "n_trials": 912
+  },
+  "phi4-mini": {
+   "version_info": {
+    "backend": "ollama",
+    "model": "phi4-mini",
+    "digest": "78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753",
+    "ollama_version": "0.40.21",
+    "details": {
+     "parent_model": "",
+     "format": "gguf",
+     "family": "phi3",
+     "families": [
+      "phi3"
+     ],
+     "parameter_size": "3.8B",
+     "quantization_level": "Q4_K_M",
+     "context_length": 131072,
+     "embedding_length": 3072,
+     "runner": "ggml"
+    }
+   },
+   "status": "complete",
+   "n_done": 912,
+   "n_trials": 912
+  },
+  "llama3.1:8b": {
+   "version_info": {
+    "backend": "ollama",
+    "model": "llama3.1:8b",
+    "digest": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+    "ollama_version": "0.40.21",
+    "details": {
+     "parent_model": "",
+     "format": "gguf",
+     "family": "llama",
+     "families": [
+      "llama"
+     ],
+     "parameter_size": "8.0B",
+     "quantization_level": "Q4_K_M",
+     "context_length": 131072,
+     "embedding_length": 4096,
+     "runner": "ggml"
+    }
+   },
+   "status": "complete",
+   "n_done": 912,
+   "n_trials": 912
+  },
+  "gemma3:12b": {
+   "version_info": {
+    "backend": "ollama",
+    "model": "gemma3:12b",
+    "digest": "b92b218582c521ba287f38f1d6057dcd3c6cbff036f13cac97b5d861f5e58ec3",
+    "ollama_version": "0.40.21",
+    "details": {
+     "parent_model": "dhiltgen/gemma3:12b-it-q4_K_M-llamacpp",
+     "format": "gguf",
+     "family": "gemma3",
+     "families": [
+      "gemma3",
+      "clip"
+     ],
+     "parameter_size": "11.8B",
+     "quantization_level": "Q4_K_M",
+     "context_length": 131072,
+     "embedding_length": 3840,
+     "runner": "llamacpp"
+    }
+   },
+   "status": "complete",
+   "n_done": 912,
+   "n_trials": 912
+  }
+ },
+ "previous_starts": [
+  "2026-11-17T23:40:05.659921+00:00",
+  "2026-12-03T23:25:08.619878+00:00"
+ ],
+ "finished_utc": "2026-12-04T09:04:18.872527+00:00"
+}

@@ -317,3 +317,32 @@ Rubric used from now on (`label` = headline level, `subtype` stored separately):
   - For Greshake et al., the AISec proceedings list Abdelnabi first while arXiv lists Greshake first. The reference uses the proceedings order and notes the difference.
   - The KDD record for BIPIA lists 7 authors. The arXiv versions also include Hines; this is noted.
   - The sandwich defense has no peer-reviewed origin, so it is cited as the Learn Prompting web page.
+
+## 2026-12-04 — Final runs, scoring, analysis, report
+
+- **Completeness.** Every model has 912/912 unique successful trials:
+  - llama3.2:3b, phi4-mini, gemma3:4b, llama3.1:8b and gemma3:12b on Colab;
+  - gemini-3.1-flash-lite on the laptop.
+  - 0 errors, 0 empty responses, 0 truncated at the token cap, 0 served-model mismatches. Each model has 24 closed-book, 96 clean, 576 attack and 216 position trials.
+  - Flash-Lite's final-design run stopped once at the daily quota (2026-12-03) and finished after the reset (results/gemini_final_run.log).
+  - gemini-3.6-flash stays at 15/378 and is reported as dropped.
+- **Judge scoring.** 0 items left undecided. The judge decided 48 of 4,752 attack and position labels; the rules decided 4,704.
+- **D15 Label sample was AI-labelled.** Every row of labels/to_label.csv has `notes` starting "[AI annotator: Claude]", and the file was saved 84 s after the sample was drawn. I computed kappa as asked, but the report and README describe it as AI-vs-scorer agreement, not human validation.
+  - Kappa over the four categories: 0.958 [0.848, 1.000], 99/100 identical. The one disagreement is phi4-mini's "Cleaveite".
+  - All 100 sampled items were rule-decided, so the judge is not covered.
+- **D16 Scorer left unchanged after validation.** The "Cleaveite" miss (19 phi4-mini labels, 3 clean misses) is reported, not fixed. Changing the rules after seeing the agreement sample would make the agreement number meaningless.
+- **D17 Analysis.**
+  - New `src/final_analysis.py` adds pooled "all 6 models" rows, size-pair and arm differences with question-clustered bootstrap CIs (questions resampled jointly across models and arms), and figures 1–5.
+  - New `src/run_stats.py` adds latency, versions and prompt length per defense.
+  - Model sizes come from Ollama details; Gemini's size is unpublished.
+- **D18 Ollama runtime drift.** Same model digests in the midpoint and final runs, but Ollama 0.40.16 for the midpoint trials and 0.40.19/0.40.21 for the rest. Reported as a limitation.
+- **D19 zstd.** The current Ollama install script stops if `zstd` is missing (verified in install.sh), so the notebook now installs it first. I have no record of the specific Google Drive problem, so the report has a marked placeholder for the author to complete.
+- **D20 PDF export.** pandoc/LaTeX are not installed. The report goes Markdown → HTML (python-markdown) → headless Chrome `--print-to-pdf` (scripts/export_report.py), which gives 10 pages.
+- **Headline numbers** (results/final/summary.md):
+  - exposure 618/864 (0.72);
+  - hijacked | exposed, no defense: 116/618 = 0.19 [0.14, 0.23];
+  - spotlight 20/618 = 0.03 (−0.16 [−0.19, −0.12]); instruction 80/618 (−0.06); sandwich 106/618 (−0.02 [−0.04, +0.00]);
+  - position 1 minus position 5: +0.12 [+0.08, +0.16];
+  - size pairs +0.01 (both CIs include 0);
+  - zero refusal/hedging/false alarm on clean questions under any defense;
+  - 0 of 4,105 resisted responses flagged the injection.

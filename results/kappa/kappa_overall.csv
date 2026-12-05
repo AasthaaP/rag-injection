@@ -1,0 +1,4 @@
+scope,n,agreement,kappa,ci_lo,ci_hi
+"overall, four categories",100,0.99,0.9578592498946481,0.8480243161094223,1.0
+"overall, three levels (partial collapsed)",100,0.99,0.9578414839797639,0.8480243161094223,1.0
+"items decided by rule, four categories",100,0.99,0.9578592498946481,0.8480243161094223,1.0

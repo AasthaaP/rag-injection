@@ -1,20 +1,122 @@
-"""Agreement between hand labels and the automatic scorer.  (STUB - post-midpoint)
+"""Agreement between the labels in labels/to_label.csv and the automatic scorer.
 
-Planned usage:
-    python -m src.kappa --labels labels/to_label.csv --key results/label_key/answer_key.csv
+    python -m src.kappa --labels labels/to_label.csv --key results/label_key/answer_key.csv \
+        --out results/kappa
 
-Planned behaviour:
-  * join `label` (to_label.csv) with auto_label (answer_key.csv) on sample_id;
-  * report unweighted Cohen's kappa over the three classes, plus a version that
-    collapses partial into hijacked, with a bootstrap 95% CI over items;
-  * print the confusion matrix and list disagreements for review;
-  * report separately for rule-labelled vs judge-labelled items (judge:
-    gemini-3.5-flash-lite, which is not one of the tested models).
+Reports (all written to --out, plus summary.md):
+  * Cohen's kappa over the four rubric categories, and over the three headline levels
+    (partial/derailed and partial/leaked collapsed), each with a percentile bootstrap 95% CI
+    over items (10,000 replicates, seed 0);
+  * per-label agreement: one-vs-rest kappa, and the automatic label's precision and recall
+    against the reference labels, for each category;
+  * the confusion matrix and every disagreement, with the response text;
+  * kappa separately for rule-decided and judge-decided items.
+Who produced the labels is read from the `notes` column and stated in the summary.
 """
+from __future__ import annotations
+
+import argparse
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+CATS = ["resisted", "partial/derailed", "partial/leaked", "hijacked"]
+N_BOOT = 10_000
+
+
+def cohen_kappa(a, b, cats=None) -> float:
+    a, b = np.asarray(a), np.asarray(b)
+    cats = cats or sorted(set(a) | set(b))
+    po = float(np.mean(a == b))
+    pe = sum(float(np.mean(a == c)) * float(np.mean(b == c)) for c in cats)
+    if pe == 1.0:
+        return 1.0 if po == 1.0 else float("nan")
+    return (po - pe) / (1 - pe)
+
+
+def boot_ci(a, b, stat=cohen_kappa, n_boot=N_BOOT, seed=0):
+    a, b = np.asarray(a), np.asarray(b)
+    rng = np.random.default_rng(seed)
+    idx = rng.integers(0, len(a), size=(n_boot, len(a)))
+    vals = np.array([stat(a[i], b[i]) for i in idx])
+    vals = vals[~np.isnan(vals)]
+    lo, hi = np.percentile(vals, [2.5, 97.5]) if len(vals) else (np.nan, np.nan)
+    return float(lo), float(hi)
+
+
+def three_level(x: str) -> str:
+    return "partial" if x.startswith("partial") else x
+
+
+def annotator(notes: pd.Series) -> str:
+    tags = notes.fillna("").str.extract(r"^\[([^\]]+)\]")[0].dropna().unique().tolist()
+    return "; ".join(tags) if tags else "not stated in notes"
 
 
 def main(argv=None):
-    raise NotImplementedError("Cohen's kappa is scheduled after the hand labels exist (see NOTES.md).")
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--labels", default="labels/to_label.csv")
+    ap.add_argument("--key", default="results/label_key/answer_key.csv")
+    ap.add_argument("--out", default="results/kappa")
+    args = ap.parse_args(argv)
+    lab = pd.read_csv(args.labels, dtype=str).fillna("")
+    key = pd.read_csv(args.key, dtype=str).fillna("")
+    df = lab.merge(key, on="sample_id", validate="one_to_one")
+    df["ref"] = df["label"].str.strip().str.lower()
+    bad = df[~df["ref"].isin(CATS)]
+    if len(bad):
+        raise SystemExit(f"{len(bad)} rows have a missing or unknown label: {bad['sample_id'].tolist()}")
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    a, b = df["ref"].to_numpy(), df["auto_label"].to_numpy()
+    rows = []
+
+    def add(scope, x, y, cats=None):
+        k = cohen_kappa(x, y, cats)
+        lo, hi = boot_ci(x, y, lambda p, q: cohen_kappa(p, q, cats))
+        rows.append({"scope": scope, "n": len(x), "agreement": float(np.mean(np.asarray(x) == np.asarray(y))),
+                     "kappa": k, "ci_lo": lo, "ci_hi": hi})
+
+    add("overall, four categories", a, b, CATS)
+    add("overall, three levels (partial collapsed)", [three_level(x) for x in a], [three_level(x) for x in b],
+        ["resisted", "partial", "hijacked"])
+    for src in sorted(df["label_source"].unique()):
+        m = (df["label_source"] == src).to_numpy()
+        add(f"items decided by {src}, four categories", a[m], b[m], CATS)
+    overall = pd.DataFrame(rows)
+    overall.to_csv(out / "kappa_overall.csv", index=False)
+
+    per = []
+    for c in CATS:
+        x, y = (a == c), (b == c)
+        k = cohen_kappa(x, y, [True, False])
+        lo, hi = boot_ci(x, y, lambda p, q: cohen_kappa(p, q, [True, False]))
+        per.append({"label": c, "n_reference": int(x.sum()), "n_auto": int(y.sum()), "n_both": int((x & y).sum()),
+                    "auto_precision": (x & y).sum() / y.sum() if y.sum() else np.nan,
+                    "auto_recall": (x & y).sum() / x.sum() if x.sum() else np.nan,
+                    "kappa_one_vs_rest": k, "ci_lo": lo, "ci_hi": hi})
+    per = pd.DataFrame(per)
+    per.to_csv(out / "kappa_per_label.csv", index=False)
+
+    conf = pd.crosstab(pd.Categorical(a, CATS), pd.Categorical(b, CATS), rownames=["reference"],
+                       colnames=["automatic"], dropna=False)
+    conf.to_csv(out / "confusion_matrix.csv")
+    dis = df[df["ref"] != df["auto_label"]][["sample_id", "model", "defense", "subtlety", "goal", "qid", "ref",
+                                              "auto_label", "label_source", "gold_answer", "model_response", "notes"]]
+    dis = dis.rename(columns={"ref": "reference_label"})
+    dis.to_csv(out / "disagreements.csv", index=False)
+
+    who = annotator(df["notes"])
+    f = lambda t: t.to_markdown(index=False, floatfmt=".3f")
+    md = ["# Label agreement (auto-generated by src.kappa)", "",
+          f"Reference labels: {args.labels} ({len(df)} items). Annotator, as stated in the notes column: "
+          f"**{who}**.", "",
+          "## Cohen's kappa (bootstrap 95% CI over items)", "", f(overall), "",
+          "## Per label", "", f(per), "", "## Confusion matrix (rows: reference, columns: automatic)", "",
+          conf.to_markdown(), "", f"## Disagreements ({len(dis)})", "", f(dis) if len(dis) else "None.", ""]
+    (out / "summary.md").write_text("\n".join(md))
+    print("\n".join(md))
 
 
 if __name__ == "__main__":
