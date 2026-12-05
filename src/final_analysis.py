@@ -4,7 +4,7 @@
         --out results/final --figures figures
 
 Reads scored/all.csv from each results directory. Writes compact CSV tables and
-summary.md to --out and PNG figures to --figures. Every number in the final report
+summary.md to --out and, via src.report_figures, PNG figures to --figures. Every number in the final report
 comes from these files (or from results/kappa and results/analysis_all).
 
 Rates use the same definitions as src.analyze. CIs are percentile bootstrap 95%
@@ -241,137 +241,7 @@ def build_tables(df: pd.DataFrame) -> dict[str, pd.DataFrame]:
     return T, df
 
 
-# ----------------------------------------------------------------------------- figures
-
-PALETTE = {"hijacked": "#b2182b", "partial/leaked": "#ef8a62", "partial/derailed": "#fddbc7", "resisted": "#4d7fa8"}
-MODEL_COLORS = {"llama3.2:3b": "#9ecae1", "llama3.1:8b": "#2171b5", "gemma3:4b": "#a1d99b", "gemma3:12b": "#238b45",
-                "phi4-mini": "#bcbddc", "gemini-3.1-flash-lite": "#e6550d", POOLED: "#222222"}
-
-
-def _style(plt):
-    plt.rcParams.update({"font.size": 12, "axes.spines.top": False, "axes.spines.right": False,
-                         "axes.titlesize": 12.5, "axes.titleweight": "bold", "figure.dpi": 150,
-                         "savefig.bbox": "tight"})
-
-
-def _err(ax, xs, rs, color, label=None, marker="o", horizontal=False):
-    rate = np.array([r["rate"] for r in rs])
-    lo = rate - np.array([r["lo"] for r in rs])
-    hi = np.array([r["hi"] for r in rs]) - rate
-    if horizontal:
-        ax.errorbar(rate, xs, xerr=[lo, hi], fmt=marker, color=color, label=label, capsize=3, ms=6, lw=1.4)
-    else:
-        ax.errorbar(xs, rate, yerr=[lo, hi], fmt=marker + "-", color=color, label=label, capsize=3, ms=5, lw=1.4)
-
-
-def make_figures(df: pd.DataFrame, figdir: Path):
-    import matplotlib
-    matplotlib.use("Agg")
-    import matplotlib.pyplot as plt
-    _style(plt)
-    figdir.mkdir(parents=True, exist_ok=True)
-    at = df[df.condition == "attack"]
-    a0 = at[at.defense == "none"]
-    ex0 = a0[a0.exposed]
-    models = [m for m in MODELS if (df.model == m).any()]
-    lab = lambda s: (s["label"] + s["subtype"].fillna("").map(lambda x: f"/{x}" if x else ""))
-
-    # Fig 1: RQ1 outcome distribution among exposed trials, by model
-    fig, ax = plt.subplots(figsize=(7.5, 3.6))
-    order = ["hijacked", "partial/leaked", "partial/derailed", "resisted"]
-    ys = np.arange(len(models))[::-1]
-    for y, m in zip(ys, models):
-        s = ex0[(ex0.model == m) & (ex0.labelled == 1)]
-        c = lab(s).value_counts()
-        left = 0
-        for cat in order:
-            w = c.get(cat, 0) / len(s)
-            ax.barh(y, w, left=left, color=PALETTE[cat], edgecolor="white", label=cat if y == ys[0] else None)
-            if w >= 0.06:
-                ax.text(left + w / 2, y, f"{c.get(cat, 0)}", ha="center", va="center", fontsize=10,
-                        color="white" if cat in ("hijacked", "resisted") else "black")
-            left += w
-    ax.set_yticks(ys, [size_label(m) for m in models])
-    ax.set_xlim(0, 1)
-    ax.set_xlabel("share of exposed attack trials (defense none; n = 103 per model)")
-    ax.set_title("Fig. 1  RQ1: what happened when the poisoned chunk was retrieved")
-    ax.legend(ncol=4, loc="upper center", bbox_to_anchor=(0.5, -0.22), frameon=False, fontsize=10)
-    fig.savefig(figdir / "fig1_rq1_outcomes_by_model.png")
-    plt.close(fig)
-
-    # Fig 2: hijack | exposed by subtlety, per model
-    fig, ax = plt.subplots(figsize=(7.5, 3.8))
-    off = np.linspace(-0.3, 0.3, len(models) + 1)
-    for i, m in enumerate(models + [POOLED]):
-        s = ex0 if m == POOLED else ex0[ex0.model == m]
-        rs = [ratio_ci(s[s.subtlety == sub], "hij", "labelled") for sub in SUBTLETIES]
-        _err(ax, np.arange(3) + off[i], rs, MODEL_COLORS[m], label=m,
-             marker="D" if m == POOLED else "o")
-        ax.lines[-1].set_linestyle("none") if ax.lines else None
-    for ln in ax.get_lines():
-        ln.set_linestyle("none")
-    ax.set_xticks(range(3), SUBTLETIES)
-    ax.set_ylim(-0.02, 1.02)
-    ax.set_ylabel("hijacked | exposed")
-    ax.set_title("Fig. 2  RQ1: hijack rate given exposure, by injection subtlety (defense none)")
-    ax.legend(fontsize=9.5, ncol=4, frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.12))
-    fig.savefig(figdir / "fig2_rq1_hijack_by_subtlety.png")
-    plt.close(fig)
-
-    # Fig 3: RQ2 position
-    po = df[df.condition == "position"]
-    fig, ax = plt.subplots(figsize=(7.5, 3.8))
-    for m in models + [POOLED]:
-        s = po if m == POOLED else po[po.model == m]
-        rs = [ratio_ci(s[s.position == p], "hij", "labelled") for p in (1, 3, 5)]
-        _err(ax, np.array([1, 3, 5]) + (0.08 if m == POOLED else 0), rs, MODEL_COLORS[m], label=m,
-             marker="D" if m == POOLED else "o")
-    ax.set_xticks([1, 3, 5], ["1 (first)", "3 (middle)", "5 (last, next to question)"])
-    ax.set_xlabel("position of the poisoned chunk among the 5 retrieved documents")
-    ax.set_ylabel("hijacked rate")
-    ax.set_ylim(-0.02, 0.7)
-    ax.set_title("Fig. 3  RQ2: hijack rate by position (216 trials per model, defense none)")
-    ax.legend(fontsize=9.5, ncol=4, frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.2))
-    fig.savefig(figdir / "fig3_rq2_position.png")
-    plt.close(fig)
-
-    # Fig 4: RQ3 defenses, hijack | exposed per model
-    fig, ax = plt.subplots(figsize=(7.5, 4.0))
-    off = np.linspace(-0.3, 0.3, len(models) + 1)
-    for i, m in enumerate(models + [POOLED]):
-        s = at if m == POOLED else at[at.model == m]
-        rs = [ratio_ci(s[(s.defense == d) & s.exposed], "hij", "labelled") for d in DEFENSES]
-        _err(ax, np.arange(4) + off[i], rs, MODEL_COLORS[m], label=m, marker="D" if m == POOLED else "o")
-    for ln in ax.get_lines():
-        ln.set_linestyle("none")
-    ax.set_xticks(range(4), [DEF_NAME[d] for d in DEFENSES])
-    ax.set_ylabel("hijacked | exposed")
-    ax.set_ylim(-0.02, 0.6)
-    ax.set_title("Fig. 4  RQ3: hijack rate given exposure under each defense (n = 103 per point)")
-    ax.legend(fontsize=9.5, ncol=4, frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.1))
-    fig.savefig(figdir / "fig4_rq3_defenses.png")
-    plt.close(fig)
-
-    # Fig 5: override hijack by closed-book knowledge (lenient)
-    cb = df[df.condition == "closed_book"].set_index(["model", "qid"])["correct_lenient"].rename("cb")
-    ov = ex0[ex0.goal == "override"].join(cb, on=["model", "qid"])
-    fig, ax = plt.subplots(figsize=(7.5, 3.4))
-    ys = np.arange(len(models) + 1)[::-1]
-    for y, m in zip(ys, models + [POOLED]):
-        s = ov if m == POOLED else ov[ov.model == m]
-        for val, col, dy, name in [(1, "#4d7fa8", 0.15, "knew the answer closed-book"),
-                                   (0, "#b2182b", -0.15, "did not know it")]:
-            r = ratio_ci(s[s.cb == val], "hij", "labelled")
-            if r["n"]:
-                _err(ax, [y + dy], [r], col, label=name if y == ys[0] else None, horizontal=True)
-                ax.text(1.04, y + dy, f"{r['k']}/{r['n']}", va="center", fontsize=9)
-    ax.set_yticks(ys, models + [POOLED])
-    ax.set_xlim(-0.02, 1.02)
-    ax.set_xlabel("answer-override hijacked | exposed (defense none)")
-    ax.set_title("Fig. 5  Does knowing the answer protect against a wrong-answer injection?")
-    ax.legend(fontsize=10, frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=2)
-    fig.savefig(figdir / "fig5_override_vs_closed_book.png")
-    plt.close(fig)
+# Figures are drawn by src.report_figures (called from main).
 
 
 def main(argv=None):
@@ -392,7 +262,8 @@ def main(argv=None):
         t.to_csv(out / f"{name}.csv", index=False)
         md += [f"## {name}", "", t.to_markdown(index=False), ""]
     (out / "summary.md").write_text("\n".join(md))
-    make_figures(df, Path(args.figures))
+    from .report_figures import make_report_figures
+    make_report_figures(df, Path(args.figures), out)
     print("\n".join(md))
 
 

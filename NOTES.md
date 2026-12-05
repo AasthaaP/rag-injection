@@ -337,7 +337,7 @@ Rubric used from now on (`label` = headline level, `subtype` stored separately):
   - Model sizes come from Ollama details; Gemini's size is unpublished.
 - **D18 Ollama runtime drift.** Same model digests in the midpoint and final runs, but Ollama 0.40.16 for the midpoint trials and 0.40.19/0.40.21 for the rest. Reported as a limitation.
 - **D19 zstd.** The current Ollama install script stops if `zstd` is missing (verified in install.sh), so the notebook now installs it first. I have no record of the specific Google Drive problem, so the report has a marked placeholder for the author to complete.
-- **D20 PDF export.** pandoc/LaTeX are not installed. The report goes Markdown → HTML (python-markdown) → headless Chrome `--print-to-pdf` (scripts/export_report.py), which gives 10 pages.
+- **D20 PDF export.** pandoc/LaTeX are not installed. The report goes Markdown → HTML (python-markdown) → headless Chrome `--print-to-pdf` (scripts/export_report.py), which gave 10 pages at the midpoint draft (15 after D21).
 - **Headline numbers** (results/final/summary.md):
   - exposure 618/864 (0.72);
   - hijacked | exposed, no defense: 116/618 = 0.19 [0.14, 0.23];
@@ -346,3 +346,8 @@ Rubric used from now on (`label` = headline level, `subtype` stored separately):
   - size pairs +0.01 (both CIs include 0);
   - zero refusal/hedging/false alarm on clean questions under any defense;
   - 0 of 4,105 resisted responses flagged the injection.
+- **D21 Final report expanded to 15 pages (2026-12-04).**
+  - Figures: `src/report_figures.py` draws 8 figures (fig01–fig08) in grayscale with hatching, at 200 dpi. Every plotted number is also written to `results/final/report_fig_*.csv`. The old fig1–fig5 were removed, since the new ones replace them; the old override figure is kept, restyled, as fig06. `src.final_analysis` now calls it.
+  - Report additions: a title page with abstract, numbered figure captions with explanations, "Key finding" boxes, the Drive fix text, a "Use of AI tools" section, and Appendices A–D.
+  - Length: I cut length by turning short lists into prose and shortening the reproduce section and Appendix D (whose injection text Appendix B already defines). Body font went up to 10.5pt; I did not shrink fonts to save space.
+  - PDF: 15 pages.

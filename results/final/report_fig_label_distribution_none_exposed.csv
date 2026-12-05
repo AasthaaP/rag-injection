@@ -1,0 +1,7 @@
+model,hijacked,partial/leaked,partial/derailed,resisted
+llama3.2:3b,15,0,0,88
+phi4-mini,5,0,4,94
+gemma3:4b,21,0,0,82
+llama3.1:8b,16,0,0,87
+gemma3:12b,22,8,0,73
+gemini-3.1-flash-lite,37,6,0,60

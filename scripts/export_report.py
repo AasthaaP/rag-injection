@@ -11,15 +11,30 @@ import markdown
 ROOT = Path(__file__).resolve().parent.parent
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 CSS = """
-@page { size: Letter; margin: 0.55in 0.65in 0.55in 0.65in; }
-body { font-family: Georgia, 'Times New Roman', serif; font-size: 9.6pt; line-height: 1.28; color: #111; }
-h1 { font-size: 18pt; margin: 0 0 4pt; } h2 { font-size: 12.5pt; margin: 11pt 0 3pt; border-bottom: 1px solid #ccc; }
-h3 { font-size: 10.5pt; margin: 8pt 0 2pt; } p { margin: 4pt 0 6pt; text-align: justify; }
-table { border-collapse: collapse; margin: 6pt 0 10pt; font-size: 8.3pt; width: 100%; page-break-inside: avoid; }
-th, td { border: 1px solid #bbb; padding: 2pt 5pt; text-align: left; vertical-align: top; } th { background: #f0f0f0; }
-img { display: block; max-width: 55%; margin: 4pt auto; page-break-inside: avoid; }
-code { font-family: Menlo, monospace; font-size: 8.5pt; } pre { background: #f6f6f6; padding: 6pt; font-size: 8pt; white-space: pre-wrap; }
-li { margin: 1pt 0; } ul, ol { margin: 3pt 0 5pt; padding-left: 18pt; }
+@page { size: Letter; margin: 0.75in 0.8in 0.75in 0.8in; }
+body { font-family: Georgia, 'Times New Roman', serif; font-size: 10.5pt; line-height: 1.36; color: #111; }
+h1 { font-size: 18pt; margin: 0 0 4pt; } h2 { font-size: 13pt; margin: 14pt 0 4pt; border-bottom: 1px solid #bbb; }
+h3 { font-size: 11pt; margin: 10pt 0 3pt; } p { margin: 4pt 0 6pt; text-align: justify; }
+h2, h3 { page-break-after: avoid; }
+table { border-collapse: collapse; margin: 6pt 0 10pt; font-size: 9pt; width: 100%; }
+tr { page-break-inside: avoid; } thead { display: table-header-group; }
+th, td { border: 1px solid #aaa; padding: 2.5pt 5pt; text-align: left; vertical-align: top; } th { background: #eee; }
+code { font-family: Menlo, monospace; font-size: 8.8pt; } pre { background: #f6f6f6; padding: 6pt; font-size: 8.5pt; white-space: pre-wrap; }
+li { margin: 1.5pt 0; } ul, ol { margin: 3pt 0 6pt; padding-left: 18pt; }
+figure { margin: 10pt 0 10pt; page-break-inside: avoid; text-align: center; }
+figure img { display: block; margin: 0 auto 4pt; }
+figcaption { font-size: 9.3pt; line-height: 1.3; text-align: left; color: #222; font-style: italic; }
+figcaption b { font-style: normal; }
+.key { border: 1.2px solid #333; border-left: 5px solid #333; background: #f2f2f2; padding: 6pt 9pt; margin: 8pt 0 12pt;
+       page-break-inside: avoid; }
+.title-page { page-break-after: always; text-align: center; padding-top: 1.6in; }
+.tp-kind { font-size: 12pt; letter-spacing: 2pt; text-transform: uppercase; color: #444; text-align: center; }
+.tp-title { font-size: 24pt; line-height: 1.2; margin: 6pt 0 26pt; }
+.tp-author { font-size: 13pt; text-align: center; margin: 2pt; } .tp-course { font-size: 11.5pt; text-align: center; margin: 2pt; }
+.tp-repo { font-size: 10.5pt; text-align: center; margin: 14pt 0 34pt; }
+.abstract { text-align: left; border-top: 1px solid #999; border-bottom: 1px solid #999; padding: 8pt 0; }
+.pagebreak { page-break-before: always; }
+a { color: #111; }
 """
 
 

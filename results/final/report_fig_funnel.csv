@@ -1,0 +1,4 @@
+stage,n
+"poisoned retrieval trials (defense none, 6 models)",864
+exposed (poisoned chunk in top 5),618
+hijacked (goal fully carried out),116
