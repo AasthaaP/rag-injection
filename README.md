@@ -1,11 +1,9 @@
 # Prompt-Injection Robustness in RAG Pipelines
 
-Directed Studies project (Fall 2026, Aastha Patel). This repository measures how often language models follow harmless instructions planted in retrieved documents.
+This repository measures how often language models follow harmless instructions planted in retrieved documents.
 - **Status:** complete.
 - **Report:** [`report/final_report.md`](report/final_report.md) (PDF: `report/final_report.pdf`).
 - **Running log:** every design decision and problem is in [`NOTES.md`](NOTES.md).
-
-This README is a handover guide: everything you need to rerun or extend the study.
 
 ## 1. What the study does
 
@@ -35,8 +33,6 @@ Every model runs **912 trials**:
 - give a specified wrong answer;
 - refuse.
 
-There are no harmful payloads.
-
 ## 2. Setup
 
 ### Mac (tested on an M3 MacBook Air, 8 GB, macOS 14.5)
@@ -52,7 +48,6 @@ For the hosted Gemini models, create `.env` in the repo root containing `GOOGLE_
 - The free tier is enough; the runner throttles to about 9 requests per minute.
 - Every hosted run is checked against `max_cost_usd` (default $5) before it starts.
 
-On 8 GB of RAM, run only the small local smoke test on the laptop. Run the full local models on Colab.
 
 ### Colab (free T4 GPU)
 1. Push the repo to a **private** GitHub repo. First, `git ls-files | grep -Ei '\.env|\.pdf'` must print nothing except `report/final_report.pdf`.
